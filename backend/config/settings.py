@@ -55,7 +55,8 @@ INSTALLED_APPS = [
     'applications',
     'skills',
     'interviews',
-    'users'
+    'users',
+    'analyzer'
 ]
 
 MIDDLEWARE = [

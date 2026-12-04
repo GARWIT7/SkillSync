@@ -5,6 +5,8 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 })
 
+let refreshPromise = null
+
 // Attach access token to every API request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('accessToken')
@@ -31,16 +33,26 @@ api.interceptors.response.use(
       originalRequest._retry = true
 
       try {
-        const refreshToken = localStorage.getItem('refreshToken')
+        if (!refreshPromise) {
+  const refreshToken = localStorage.getItem('refreshToken')
 
-        const response = await axios.post(
-         `${api.defaults.baseURL}users/token/refresh/`,
-          { refresh: refreshToken }
-        )
+  refreshPromise = axios.post(
+    `${api.defaults.baseURL}users/token/refresh/`,
+    { refresh: refreshToken }
+  )
+    .then((response) => {
+      const newAccessToken = response.data.access
 
-        const newAccessToken = response.data.access
+      localStorage.setItem('accessToken', newAccessToken)
 
-        localStorage.setItem('accessToken', newAccessToken)
+      return newAccessToken
+    })
+    .finally(() => {
+      refreshPromise = null
+    })
+}
+
+const newAccessToken = await refreshPromise
 
         originalRequest.headers.Authorization =
           `Bearer ${newAccessToken}`

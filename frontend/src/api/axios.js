@@ -2,7 +2,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/',
+  baseURL: import.meta.env.VITE_API_URL,
 })
 
 // Attach access token to every API request
@@ -34,7 +34,7 @@ api.interceptors.response.use(
         const refreshToken = localStorage.getItem('refreshToken')
 
         const response = await axios.post(
-          'http://127.0.0.1:8000/api/users/token/refresh/',
+         `${api.defaults.baseURL}users/token/refresh/`,
           { refresh: refreshToken }
         )
 

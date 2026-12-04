@@ -30,9 +30,15 @@ function App() {
   setError('')
 
   try {
-      const applicationsResponse = await api.get('applications/')
-      const interviewsResponse = await api.get('interviews/')
-      const skillsResponse = await api.get('skills/')
+      const [
+  applicationsResponse,
+  interviewsResponse,
+  skillsResponse
+] = await Promise.all([
+  api.get('applications/'),
+  api.get('interviews/'),
+  api.get('skills/')
+])
 
       setApplications(applicationsResponse.data)
       setInterviews(interviewsResponse.data)

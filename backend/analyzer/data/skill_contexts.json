@@ -1,0 +1,1535 @@
+[
+    {
+        "name": "Python",
+        "canonical_name": "python",
+        "category": "programming_language",
+        "description": "Python: general-purpose language for backend development, automation and data science.",
+        "aliases": [
+            "py"
+        ]
+    },
+    {
+        "name": "JavaScript",
+        "canonical_name": "javascript",
+        "category": "programming_language",
+        "description": "JavaScript: language for interactive web applications and server-side development.",
+        "aliases": [
+            "js"
+        ]
+    },
+    {
+        "name": "TypeScript",
+        "canonical_name": "typescript",
+        "category": "programming_language",
+        "description": "TypeScript: statically typed extension of JavaScript.",
+        "aliases": [
+            "ts"
+        ]
+    },
+    {
+        "name": "Java",
+        "canonical_name": "java",
+        "category": "programming_language",
+        "description": "Java: object-oriented language for enterprise and backend applications.",
+        "aliases": []
+    },
+    {
+        "name": "C",
+        "canonical_name": "c",
+        "category": "programming_language",
+        "description": "C: procedural systems programming language.",
+        "aliases": []
+    },
+    {
+        "name": "C++",
+        "canonical_name": "c++",
+        "category": "programming_language",
+        "description": "C++: compiled language for systems and performance-sensitive software.",
+        "aliases": [
+            "cpp"
+        ]
+    },
+    {
+        "name": "C#",
+        "canonical_name": "c#",
+        "category": "programming_language",
+        "description": "C#: managed language for .NET applications.",
+        "aliases": [
+            "csharp"
+        ]
+    },
+    {
+        "name": "Go",
+        "canonical_name": "go",
+        "category": "programming_language",
+        "description": "Go: compiled language for concurrent network services.",
+        "aliases": [
+            "golang"
+        ]
+    },
+    {
+        "name": "Rust",
+        "canonical_name": "rust",
+        "category": "programming_language",
+        "description": "Rust: systems language emphasizing memory safety.",
+        "aliases": []
+    },
+    {
+        "name": "Kotlin",
+        "canonical_name": "kotlin",
+        "category": "programming_language",
+        "description": "Kotlin: statically typed JVM language used in Android development.",
+        "aliases": []
+    },
+    {
+        "name": "Swift",
+        "canonical_name": "swift",
+        "category": "programming_language",
+        "description": "Swift: language for Apple platform applications.",
+        "aliases": []
+    },
+    {
+        "name": "Ruby",
+        "canonical_name": "ruby",
+        "category": "programming_language",
+        "description": "Ruby: dynamic language used in web development.",
+        "aliases": []
+    },
+    {
+        "name": "PHP",
+        "canonical_name": "php",
+        "category": "programming_language",
+        "description": "PHP: server-side scripting language for web applications.",
+        "aliases": []
+    },
+    {
+        "name": "Scala",
+        "canonical_name": "scala",
+        "category": "programming_language",
+        "description": "Scala: functional and object-oriented JVM language.",
+        "aliases": []
+    },
+    {
+        "name": "R",
+        "canonical_name": "r",
+        "category": "programming_language",
+        "description": "R: language for statistical computing.",
+        "aliases": []
+    },
+    {
+        "name": "Dart",
+        "canonical_name": "dart",
+        "category": "programming_language",
+        "description": "Dart: language used for Flutter applications.",
+        "aliases": []
+    },
+    {
+        "name": "Bash",
+        "canonical_name": "bash",
+        "category": "programming_language",
+        "description": "Bash: shell scripting language for Unix automation.",
+        "aliases": []
+    },
+    {
+        "name": "PowerShell",
+        "canonical_name": "powershell",
+        "category": "programming_language",
+        "description": "PowerShell: shell and scripting language for administration.",
+        "aliases": []
+    },
+    {
+        "name": "SQL",
+        "canonical_name": "sql",
+        "category": "programming_language",
+        "description": "SQL: language for querying relational databases.",
+        "aliases": []
+    },
+    {
+        "name": "Django",
+        "canonical_name": "django",
+        "category": "backend_development",
+        "description": "Django is a Python backend web framework.",
+        "aliases": []
+    },
+    {
+        "name": "Flask",
+        "canonical_name": "flask",
+        "category": "backend_development",
+        "description": "Flask is a lightweight Python backend web framework.",
+        "aliases": []
+    },
+    {
+        "name": "FastAPI",
+        "canonical_name": "fastapi",
+        "category": "backend_development",
+        "description": "FastAPI is a Python backend framework for building APIs.",
+        "aliases": []
+    },
+    {
+        "name": "Django REST Framework",
+        "canonical_name": "django rest framework",
+        "category": "backend_development",
+        "description": "Django REST Framework: Python toolkit for building REST APIs using Django.",
+        "aliases": [
+            "drf"
+        ]
+    },
+    {
+        "name": "Express",
+        "canonical_name": "express",
+        "category": "backend_development",
+        "description": "Express: Node.js backend web framework for building web applications and APIs.",
+        "aliases": [
+            "expressjs",
+            "express.js"
+        ]
+    },
+    {
+        "name": "Node.js",
+        "canonical_name": "node.js",
+        "category": "backend_development",
+        "description": "Node.js: JavaScript runtime for server-side applications.",
+        "aliases": [
+            "nodejs"
+        ]
+    },
+    {
+        "name": "NestJS",
+        "canonical_name": "nestjs",
+        "category": "backend_development",
+        "description": "NestJS: TypeScript backend framework for Node.js.",
+        "aliases": []
+    },
+    {
+        "name": "Spring Boot",
+        "canonical_name": "spring boot",
+        "category": "backend_development",
+        "description": "Spring Boot: Java framework for standalone Spring applications.",
+        "aliases": []
+    },
+    {
+        "name": "Spring Framework",
+        "canonical_name": "spring framework",
+        "category": "backend_development",
+        "description": "Spring Framework: Java framework for enterprise applications.",
+        "aliases": []
+    },
+    {
+        "name": "ASP.NET Core",
+        "canonical_name": "asp.net core",
+        "category": "backend_development",
+        "description": "ASP.NET Core: cross-platform .NET web framework.",
+        "aliases": []
+    },
+    {
+        "name": ".NET",
+        "canonical_name": ".net",
+        "category": "backend_development",
+        "description": ".NET: managed application development platform.",
+        "aliases": []
+    },
+    {
+        "name": "Laravel",
+        "canonical_name": "laravel",
+        "category": "backend_development",
+        "description": "Laravel: PHP web application framework.",
+        "aliases": []
+    },
+    {
+        "name": "Ruby on Rails",
+        "canonical_name": "ruby on rails",
+        "category": "backend_development",
+        "description": "Ruby on Rails: Ruby web application framework.",
+        "aliases": [
+            "rails"
+        ]
+    },
+    {
+        "name": "Celery",
+        "canonical_name": "celery",
+        "category": "backend_development",
+        "description": "Celery: Python distributed task queue.",
+        "aliases": []
+    },
+    {
+        "name": "Gunicorn",
+        "canonical_name": "gunicorn",
+        "category": "backend_development",
+        "description": "Gunicorn: Python WSGI application server.",
+        "aliases": []
+    },
+    {
+        "name": "Uvicorn",
+        "canonical_name": "uvicorn",
+        "category": "backend_development",
+        "description": "Uvicorn: Python ASGI application server.",
+        "aliases": []
+    },
+    {
+        "name": "React",
+        "canonical_name": "react",
+        "category": "frontend_development",
+        "description": "React is a JavaScript frontend library for building user interfaces.",
+        "aliases": [
+            "react.js",
+            "reactjs"
+        ]
+    },
+    {
+        "name": "Vue",
+        "canonical_name": "vue",
+        "category": "frontend_development",
+        "description": "Vue: JavaScript frontend framework for building user interfaces.",
+        "aliases": [
+            "vue.js",
+            "vuejs"
+        ]
+    },
+    {
+        "name": "Angular",
+        "canonical_name": "angular",
+        "category": "frontend_development",
+        "description": "Angular: TypeScript frontend framework for building web applications.",
+        "aliases": []
+    },
+    {
+        "name": "Next.js",
+        "canonical_name": "next.js",
+        "category": "frontend_development",
+        "description": "Next.js: React framework for full-stack web applications.",
+        "aliases": [
+            "nextjs"
+        ]
+    },
+    {
+        "name": "Nuxt",
+        "canonical_name": "nuxt",
+        "category": "frontend_development",
+        "description": "Nuxt: Vue framework for full-stack web applications.",
+        "aliases": []
+    },
+    {
+        "name": "Svelte",
+        "canonical_name": "svelte",
+        "category": "frontend_development",
+        "description": "Svelte: compiler-based frontend component framework.",
+        "aliases": []
+    },
+    {
+        "name": "SvelteKit",
+        "canonical_name": "sveltekit",
+        "category": "frontend_development",
+        "description": "SvelteKit: application framework built on Svelte.",
+        "aliases": []
+    },
+    {
+        "name": "HTML",
+        "canonical_name": "html",
+        "category": "frontend_development",
+        "description": "HTML: markup language for web document structure.",
+        "aliases": []
+    },
+    {
+        "name": "CSS",
+        "canonical_name": "css",
+        "category": "frontend_development",
+        "description": "CSS: stylesheet language for web presentation.",
+        "aliases": []
+    },
+    {
+        "name": "Tailwind CSS",
+        "canonical_name": "tailwind css",
+        "category": "frontend_development",
+        "description": "Tailwind CSS: utility-first CSS framework.",
+        "aliases": [
+            "tailwindcss"
+        ]
+    },
+    {
+        "name": "Bootstrap",
+        "canonical_name": "bootstrap",
+        "category": "frontend_development",
+        "description": "Bootstrap: CSS framework for responsive interfaces.",
+        "aliases": []
+    },
+    {
+        "name": "Redux",
+        "canonical_name": "redux",
+        "category": "frontend_development",
+        "description": "Redux: predictable application state management library.",
+        "aliases": []
+    },
+    {
+        "name": "Zustand",
+        "canonical_name": "zustand",
+        "category": "frontend_development",
+        "description": "Zustand: React state management library.",
+        "aliases": []
+    },
+    {
+        "name": "TanStack Query",
+        "canonical_name": "tanstack query",
+        "category": "frontend_development",
+        "description": "TanStack Query: asynchronous server state management library.",
+        "aliases": [
+            "react query"
+        ]
+    },
+    {
+        "name": "Vite",
+        "canonical_name": "vite",
+        "category": "frontend_development",
+        "description": "Vite: frontend development server and build tool.",
+        "aliases": []
+    },
+    {
+        "name": "Webpack",
+        "canonical_name": "webpack",
+        "category": "frontend_development",
+        "description": "Webpack: JavaScript module bundler.",
+        "aliases": []
+    },
+    {
+        "name": "Axios",
+        "canonical_name": "axios",
+        "category": "frontend_development",
+        "description": "Axios: promise-based HTTP client for JavaScript.",
+        "aliases": []
+    },
+    {
+        "name": "PostgreSQL",
+        "canonical_name": "postgresql",
+        "category": "database",
+        "description": "PostgreSQL: relational SQL database management system.",
+        "aliases": [
+            "postgres"
+        ]
+    },
+    {
+        "name": "MySQL",
+        "canonical_name": "mysql",
+        "category": "database",
+        "description": "MySQL: relational SQL database management system.",
+        "aliases": []
+    },
+    {
+        "name": "SQLite",
+        "canonical_name": "sqlite",
+        "category": "database",
+        "description": "SQLite: embedded relational database engine.",
+        "aliases": []
+    },
+    {
+        "name": "SQL Server",
+        "canonical_name": "sql server",
+        "category": "database",
+        "description": "SQL Server: Microsoft relational database management system.",
+        "aliases": [
+            "ms sql",
+            "mssql"
+        ]
+    },
+    {
+        "name": "MongoDB",
+        "canonical_name": "mongodb",
+        "category": "database",
+        "description": "MongoDB: NoSQL document-oriented database management system.",
+        "aliases": [
+            "mongo"
+        ]
+    },
+    {
+        "name": "Redis",
+        "canonical_name": "redis",
+        "category": "database",
+        "description": "Redis: in-memory data store used for caching and fast data access.",
+        "aliases": []
+    },
+    {
+        "name": "Cassandra",
+        "canonical_name": "cassandra",
+        "category": "database",
+        "description": "Cassandra: distributed wide-column database.",
+        "aliases": []
+    },
+    {
+        "name": "DynamoDB",
+        "canonical_name": "dynamodb",
+        "category": "database",
+        "description": "DynamoDB: AWS managed key-value and document database.",
+        "aliases": []
+    },
+    {
+        "name": "Neo4j",
+        "canonical_name": "neo4j",
+        "category": "database",
+        "description": "Neo4j: graph database for connected data.",
+        "aliases": []
+    },
+    {
+        "name": "Elasticsearch",
+        "canonical_name": "elasticsearch",
+        "category": "database",
+        "description": "Elasticsearch: distributed search and analytics engine.",
+        "aliases": []
+    },
+    {
+        "name": "MariaDB",
+        "canonical_name": "mariadb",
+        "category": "database",
+        "description": "MariaDB: relational database derived from MySQL.",
+        "aliases": []
+    },
+    {
+        "name": "pgvector",
+        "canonical_name": "pgvector",
+        "category": "database",
+        "description": "pgvector: PostgreSQL extension for vector similarity search.",
+        "aliases": []
+    },
+    {
+        "name": "Pinecone",
+        "canonical_name": "pinecone",
+        "category": "database",
+        "description": "Pinecone: managed vector database service.",
+        "aliases": []
+    },
+    {
+        "name": "Qdrant",
+        "canonical_name": "qdrant",
+        "category": "database",
+        "description": "Qdrant: vector similarity search database.",
+        "aliases": []
+    },
+    {
+        "name": "Milvus",
+        "canonical_name": "milvus",
+        "category": "database",
+        "description": "Milvus: distributed vector database.",
+        "aliases": []
+    },
+    {
+        "name": "Chroma",
+        "canonical_name": "chroma",
+        "category": "database",
+        "description": "Chroma: embedding-oriented vector database.",
+        "aliases": []
+    },
+    {
+        "name": "Machine Learning",
+        "canonical_name": "machine learning",
+        "category": "ai_ml",
+        "description": "Machine Learning: methods for learning predictive patterns from data.",
+        "aliases": [
+            "ml"
+        ]
+    },
+    {
+        "name": "Deep Learning",
+        "canonical_name": "deep learning",
+        "category": "ai_ml",
+        "description": "Deep Learning: machine learning using multilayer neural networks.",
+        "aliases": []
+    },
+    {
+        "name": "Natural Language Processing",
+        "canonical_name": "natural language processing",
+        "category": "ai_ml",
+        "description": "Natural Language Processing: computational methods for understanding and generating language.",
+        "aliases": [
+            "nlp"
+        ]
+    },
+    {
+        "name": "Computer Vision",
+        "canonical_name": "computer vision",
+        "category": "ai_ml",
+        "description": "Computer Vision: computational interpretation of images and video.",
+        "aliases": []
+    },
+    {
+        "name": "PyTorch",
+        "canonical_name": "pytorch",
+        "category": "ai_ml",
+        "description": "PyTorch: tensor computation and deep learning framework.",
+        "aliases": []
+    },
+    {
+        "name": "TensorFlow",
+        "canonical_name": "tensorflow",
+        "category": "ai_ml",
+        "description": "TensorFlow: machine learning and neural network framework.",
+        "aliases": []
+    },
+    {
+        "name": "Keras",
+        "canonical_name": "keras",
+        "category": "ai_ml",
+        "description": "Keras: high-level neural network development API.",
+        "aliases": []
+    },
+    {
+        "name": "Scikit-learn",
+        "canonical_name": "scikit-learn",
+        "category": "ai_ml",
+        "description": "Scikit-learn: Python library for classical machine learning.",
+        "aliases": [
+            "sklearn"
+        ]
+    },
+    {
+        "name": "XGBoost",
+        "canonical_name": "xgboost",
+        "category": "ai_ml",
+        "description": "XGBoost: gradient boosted decision tree library.",
+        "aliases": []
+    },
+    {
+        "name": "LightGBM",
+        "canonical_name": "lightgbm",
+        "category": "ai_ml",
+        "description": "LightGBM: gradient boosting framework for tabular data.",
+        "aliases": []
+    },
+    {
+        "name": "OpenCV",
+        "canonical_name": "opencv",
+        "category": "ai_ml",
+        "description": "OpenCV: computer vision and image processing library.",
+        "aliases": []
+    },
+    {
+        "name": "Hugging Face Transformers",
+        "canonical_name": "hugging face transformers",
+        "category": "ai_ml",
+        "description": "Hugging Face Transformers: library for pretrained transformer models.",
+        "aliases": []
+    },
+    {
+        "name": "ONNX",
+        "canonical_name": "onnx",
+        "category": "ai_ml",
+        "description": "ONNX: interoperable machine learning model representation.",
+        "aliases": []
+    },
+    {
+        "name": "MLflow",
+        "canonical_name": "mlflow",
+        "category": "ai_ml",
+        "description": "MLflow: machine learning experiment and model lifecycle platform.",
+        "aliases": []
+    },
+    {
+        "name": "Weights & Biases",
+        "canonical_name": "weights & biases",
+        "category": "ai_ml",
+        "description": "Weights & Biases: machine learning experiment tracking platform.",
+        "aliases": [
+            "wandb"
+        ]
+    },
+    {
+        "name": "Generative AI",
+        "canonical_name": "generative ai",
+        "category": "generative_ai",
+        "description": "Generative AI: models that generate text images or other content.",
+        "aliases": [
+            "genai",
+            "gen ai"
+        ]
+    },
+    {
+        "name": "Large Language Model",
+        "canonical_name": "large language model",
+        "category": "generative_ai",
+        "description": "Large Language Model: neural language model trained on large text corpora.",
+        "aliases": [
+            "llm"
+        ]
+    },
+    {
+        "name": "RAG",
+        "canonical_name": "rag",
+        "category": "generative_ai",
+        "description": "RAG: retrieval augmented generation using retrieved evidence.",
+        "aliases": [
+            "retrieval augmented generation"
+        ]
+    },
+    {
+        "name": "Vector Embeddings",
+        "canonical_name": "vector embeddings",
+        "category": "generative_ai",
+        "description": "Vector Embeddings: numerical representations of semantic information.",
+        "aliases": []
+    },
+    {
+        "name": "Cosine Similarity",
+        "canonical_name": "cosine similarity",
+        "category": "generative_ai",
+        "description": "Cosine Similarity: measure of directional similarity between vectors.",
+        "aliases": []
+    },
+    {
+        "name": "Prompt Engineering",
+        "canonical_name": "prompt engineering",
+        "category": "generative_ai",
+        "description": "Prompt Engineering: design and evaluation of model input instructions.",
+        "aliases": []
+    },
+    {
+        "name": "LangChain",
+        "canonical_name": "langchain",
+        "category": "generative_ai",
+        "description": "LangChain: framework for composing language model applications.",
+        "aliases": []
+    },
+    {
+        "name": "LangGraph",
+        "canonical_name": "langgraph",
+        "category": "generative_ai",
+        "description": "LangGraph: graph-based orchestration framework for stateful AI workflows.",
+        "aliases": []
+    },
+    {
+        "name": "LlamaIndex",
+        "canonical_name": "llamaindex",
+        "category": "generative_ai",
+        "description": "LlamaIndex: framework for connecting language models to external data.",
+        "aliases": []
+    },
+    {
+        "name": "LoRA",
+        "canonical_name": "lora",
+        "category": "generative_ai",
+        "description": "LoRA: low-rank adaptation method for parameter-efficient fine-tuning.",
+        "aliases": []
+    },
+    {
+        "name": "MCP",
+        "canonical_name": "mcp",
+        "category": "generative_ai",
+        "description": "MCP: Model Context Protocol for connecting AI applications to tools and context.",
+        "aliases": [
+            "model context protocol"
+        ]
+    },
+    {
+        "name": "Gemini API",
+        "canonical_name": "gemini api",
+        "category": "generative_ai",
+        "description": "Gemini API: Google API for generative models and embeddings.",
+        "aliases": []
+    },
+    {
+        "name": "OpenAI API",
+        "canonical_name": "openai api",
+        "category": "generative_ai",
+        "description": "OpenAI API: API for accessing OpenAI models and capabilities.",
+        "aliases": []
+    },
+    {
+        "name": "Ollama",
+        "canonical_name": "ollama",
+        "category": "generative_ai",
+        "description": "Ollama: tool for running language models locally.",
+        "aliases": []
+    },
+    {
+        "name": "vLLM",
+        "canonical_name": "vllm",
+        "category": "generative_ai",
+        "description": "vLLM: high-throughput language model inference engine.",
+        "aliases": []
+    },
+    {
+        "name": "Apache Spark",
+        "canonical_name": "apache spark",
+        "category": "data_engineering",
+        "description": "Apache Spark: distributed data processing engine.",
+        "aliases": [
+            "spark"
+        ]
+    },
+    {
+        "name": "Apache Kafka",
+        "canonical_name": "apache kafka",
+        "category": "data_engineering",
+        "description": "Apache Kafka: distributed event streaming platform.",
+        "aliases": [
+            "kafka"
+        ]
+    },
+    {
+        "name": "Apache Airflow",
+        "canonical_name": "apache airflow",
+        "category": "data_engineering",
+        "description": "Apache Airflow: workflow scheduling and orchestration platform.",
+        "aliases": [
+            "airflow"
+        ]
+    },
+    {
+        "name": "dbt",
+        "canonical_name": "dbt",
+        "category": "data_engineering",
+        "description": "dbt: SQL-based analytics transformation tooling.",
+        "aliases": []
+    },
+    {
+        "name": "Apache Flink",
+        "canonical_name": "apache flink",
+        "category": "data_engineering",
+        "description": "Apache Flink: distributed stream processing engine.",
+        "aliases": [
+            "flink"
+        ]
+    },
+    {
+        "name": "Apache Beam",
+        "canonical_name": "apache beam",
+        "category": "data_engineering",
+        "description": "Apache Beam: unified batch and stream processing programming model.",
+        "aliases": [
+            "beam"
+        ]
+    },
+    {
+        "name": "Apache Hadoop",
+        "canonical_name": "apache hadoop",
+        "category": "data_engineering",
+        "description": "Apache Hadoop: distributed storage and processing ecosystem.",
+        "aliases": [
+            "hadoop"
+        ]
+    },
+    {
+        "name": "Apache Parquet",
+        "canonical_name": "apache parquet",
+        "category": "data_engineering",
+        "description": "Apache Parquet: columnar data file format.",
+        "aliases": [
+            "parquet"
+        ]
+    },
+    {
+        "name": "Delta Lake",
+        "canonical_name": "delta lake",
+        "category": "data_engineering",
+        "description": "Delta Lake: transactional storage layer for data lakes.",
+        "aliases": []
+    },
+    {
+        "name": "Apache Iceberg",
+        "canonical_name": "apache iceberg",
+        "category": "data_engineering",
+        "description": "Apache Iceberg: open table format for analytical datasets.",
+        "aliases": [
+            "iceberg"
+        ]
+    },
+    {
+        "name": "Snowflake",
+        "canonical_name": "snowflake",
+        "category": "data_engineering",
+        "description": "Snowflake: cloud data platform for analytical workloads.",
+        "aliases": []
+    },
+    {
+        "name": "Databricks",
+        "canonical_name": "databricks",
+        "category": "data_engineering",
+        "description": "Databricks: platform for data engineering analytics and machine learning.",
+        "aliases": []
+    },
+    {
+        "name": "AWS",
+        "canonical_name": "aws",
+        "category": "cloud_computing",
+        "description": "AWS: Amazon cloud computing platform providing infrastructure and managed services.",
+        "aliases": [
+            "amazon web services"
+        ]
+    },
+    {
+        "name": "Azure",
+        "canonical_name": "azure",
+        "category": "cloud_computing",
+        "description": "Azure: Microsoft cloud computing platform providing infrastructure and managed services.",
+        "aliases": [
+            "microsoft azure"
+        ]
+    },
+    {
+        "name": "GCP",
+        "canonical_name": "gcp",
+        "category": "cloud_computing",
+        "description": "GCP: Google cloud infrastructure and managed computing services.",
+        "aliases": [
+            "google cloud platform"
+        ]
+    },
+    {
+        "name": "Amazon EC2",
+        "canonical_name": "amazon ec2",
+        "category": "cloud_computing",
+        "description": "Amazon EC2: AWS virtual machine compute service.",
+        "aliases": [
+            "ec2"
+        ]
+    },
+    {
+        "name": "Amazon S3",
+        "canonical_name": "amazon s3",
+        "category": "cloud_computing",
+        "description": "Amazon S3: AWS object storage service.",
+        "aliases": [
+            "s3"
+        ]
+    },
+    {
+        "name": "AWS Lambda",
+        "canonical_name": "aws lambda",
+        "category": "cloud_computing",
+        "description": "AWS Lambda: AWS event-driven serverless compute service.",
+        "aliases": []
+    },
+    {
+        "name": "Amazon RDS",
+        "canonical_name": "amazon rds",
+        "category": "cloud_computing",
+        "description": "Amazon RDS: AWS managed relational database service.",
+        "aliases": [
+            "rds"
+        ]
+    },
+    {
+        "name": "Amazon EKS",
+        "canonical_name": "amazon eks",
+        "category": "cloud_computing",
+        "description": "Amazon EKS: AWS managed Kubernetes service.",
+        "aliases": [
+            "eks"
+        ]
+    },
+    {
+        "name": "Amazon ECS",
+        "canonical_name": "amazon ecs",
+        "category": "cloud_computing",
+        "description": "Amazon ECS: AWS managed container orchestration service.",
+        "aliases": [
+            "ecs"
+        ]
+    },
+    {
+        "name": "AWS IAM",
+        "canonical_name": "aws iam",
+        "category": "cloud_computing",
+        "description": "AWS IAM: AWS identity and access management service.",
+        "aliases": []
+    },
+    {
+        "name": "Cloud Run",
+        "canonical_name": "cloud run",
+        "category": "cloud_computing",
+        "description": "Cloud Run: Google managed container execution service.",
+        "aliases": []
+    },
+    {
+        "name": "BigQuery",
+        "canonical_name": "bigquery",
+        "category": "cloud_computing",
+        "description": "BigQuery: Google managed analytical data warehouse.",
+        "aliases": []
+    },
+    {
+        "name": "Azure Functions",
+        "canonical_name": "azure functions",
+        "category": "cloud_computing",
+        "description": "Azure Functions: Azure event-driven serverless compute service.",
+        "aliases": []
+    },
+    {
+        "name": "Azure DevOps",
+        "canonical_name": "azure devops",
+        "category": "cloud_computing",
+        "description": "Azure DevOps: Microsoft development lifecycle and pipeline platform.",
+        "aliases": []
+    },
+    {
+        "name": "Docker",
+        "canonical_name": "docker",
+        "category": "devops",
+        "description": "Docker: containerization platform for packaging and running applications.",
+        "aliases": []
+    },
+    {
+        "name": "Kubernetes",
+        "canonical_name": "kubernetes",
+        "category": "devops",
+        "description": "Kubernetes: container orchestration platform for managing containerized applications.",
+        "aliases": [
+            "k8s"
+        ]
+    },
+    {
+        "name": "GitHub Actions",
+        "canonical_name": "github actions",
+        "category": "devops",
+        "description": "GitHub Actions: workflow automation platform used for CI/CD pipelines.",
+        "aliases": []
+    },
+    {
+        "name": "Git",
+        "canonical_name": "git",
+        "category": "devops",
+        "description": "Git: distributed version control system.",
+        "aliases": []
+    },
+    {
+        "name": "GitHub",
+        "canonical_name": "github",
+        "category": "devops",
+        "description": "GitHub: platform for hosting Git repositories and collaboration.",
+        "aliases": []
+    },
+    {
+        "name": "GitLab CI/CD",
+        "canonical_name": "gitlab ci/cd",
+        "category": "devops",
+        "description": "GitLab CI/CD: GitLab pipeline automation system.",
+        "aliases": []
+    },
+    {
+        "name": "Jenkins",
+        "canonical_name": "jenkins",
+        "category": "devops",
+        "description": "Jenkins: automation server for build and delivery pipelines.",
+        "aliases": []
+    },
+    {
+        "name": "Terraform",
+        "canonical_name": "terraform",
+        "category": "devops",
+        "description": "Terraform: declarative infrastructure as code tool.",
+        "aliases": []
+    },
+    {
+        "name": "OpenTofu",
+        "canonical_name": "opentofu",
+        "category": "devops",
+        "description": "OpenTofu: open-source infrastructure as code tool.",
+        "aliases": []
+    },
+    {
+        "name": "Ansible",
+        "canonical_name": "ansible",
+        "category": "devops",
+        "description": "Ansible: configuration management and automation tool.",
+        "aliases": []
+    },
+    {
+        "name": "Helm",
+        "canonical_name": "helm",
+        "category": "devops",
+        "description": "Helm: package manager for Kubernetes applications.",
+        "aliases": []
+    },
+    {
+        "name": "Argo CD",
+        "canonical_name": "argo cd",
+        "category": "devops",
+        "description": "Argo CD: GitOps continuous delivery controller for Kubernetes.",
+        "aliases": []
+    },
+    {
+        "name": "Prometheus",
+        "canonical_name": "prometheus",
+        "category": "devops",
+        "description": "Prometheus: metrics collection and monitoring system.",
+        "aliases": []
+    },
+    {
+        "name": "Grafana",
+        "canonical_name": "grafana",
+        "category": "devops",
+        "description": "Grafana: observability dashboard and visualization platform.",
+        "aliases": []
+    },
+    {
+        "name": "OpenTelemetry",
+        "canonical_name": "opentelemetry",
+        "category": "devops",
+        "description": "OpenTelemetry: standard instrumentation for telemetry signals.",
+        "aliases": [
+            "otel"
+        ]
+    },
+    {
+        "name": "Nginx",
+        "canonical_name": "nginx",
+        "category": "devops",
+        "description": "Nginx: web server and reverse proxy.",
+        "aliases": []
+    },
+    {
+        "name": "Linux",
+        "canonical_name": "linux",
+        "category": "devops",
+        "description": "Linux: Unix-like operating system kernel and ecosystem.",
+        "aliases": []
+    },
+    {
+        "name": "Docker Compose",
+        "canonical_name": "docker compose",
+        "category": "devops",
+        "description": "Docker Compose: tool for defining multi-container applications.",
+        "aliases": []
+    },
+    {
+        "name": "OWASP Top 10",
+        "canonical_name": "owasp top 10",
+        "category": "cybersecurity",
+        "description": "OWASP Top 10: awareness document for major web application security risks.",
+        "aliases": []
+    },
+    {
+        "name": "Burp Suite",
+        "canonical_name": "burp suite",
+        "category": "cybersecurity",
+        "description": "Burp Suite: web application security testing platform.",
+        "aliases": []
+    },
+    {
+        "name": "Wireshark",
+        "canonical_name": "wireshark",
+        "category": "cybersecurity",
+        "description": "Wireshark: network protocol analysis tool.",
+        "aliases": []
+    },
+    {
+        "name": "Nmap",
+        "canonical_name": "nmap",
+        "category": "cybersecurity",
+        "description": "Nmap: network discovery and security auditing tool.",
+        "aliases": []
+    },
+    {
+        "name": "OAuth 2.0",
+        "canonical_name": "oauth 2.0",
+        "category": "cybersecurity",
+        "description": "OAuth 2.0: authorization framework for delegated access.",
+        "aliases": [
+            "oauth2"
+        ]
+    },
+    {
+        "name": "OpenID Connect",
+        "canonical_name": "openid connect",
+        "category": "cybersecurity",
+        "description": "OpenID Connect: identity layer built on OAuth 2.0.",
+        "aliases": [
+            "oidc"
+        ]
+    },
+    {
+        "name": "JWT",
+        "canonical_name": "jwt",
+        "category": "cybersecurity",
+        "description": "JWT: compact token format for transmitting claims.",
+        "aliases": [
+            "json web token"
+        ]
+    },
+    {
+        "name": "TLS",
+        "canonical_name": "tls",
+        "category": "cybersecurity",
+        "description": "TLS: cryptographic protocol for secure network communication.",
+        "aliases": []
+    },
+    {
+        "name": "RBAC",
+        "canonical_name": "rbac",
+        "category": "cybersecurity",
+        "description": "RBAC: role-based access control model.",
+        "aliases": []
+    },
+    {
+        "name": "SAST",
+        "canonical_name": "sast",
+        "category": "cybersecurity",
+        "description": "SAST: static application security testing.",
+        "aliases": []
+    },
+    {
+        "name": "DAST",
+        "canonical_name": "dast",
+        "category": "cybersecurity",
+        "description": "DAST: dynamic application security testing.",
+        "aliases": []
+    },
+    {
+        "name": "Flutter",
+        "canonical_name": "flutter",
+        "category": "mobile_development",
+        "description": "Flutter: cross-platform UI toolkit using Dart.",
+        "aliases": []
+    },
+    {
+        "name": "React Native",
+        "canonical_name": "react native",
+        "category": "mobile_development",
+        "description": "React Native: framework for native mobile applications using React.",
+        "aliases": []
+    },
+    {
+        "name": "Android SDK",
+        "canonical_name": "android sdk",
+        "category": "mobile_development",
+        "description": "Android SDK: development tools and APIs for Android applications.",
+        "aliases": []
+    },
+    {
+        "name": "Jetpack Compose",
+        "canonical_name": "jetpack compose",
+        "category": "mobile_development",
+        "description": "Jetpack Compose: declarative Android UI toolkit.",
+        "aliases": []
+    },
+    {
+        "name": "SwiftUI",
+        "canonical_name": "swiftui",
+        "category": "mobile_development",
+        "description": "SwiftUI: declarative UI framework for Apple platforms.",
+        "aliases": []
+    },
+    {
+        "name": "UIKit",
+        "canonical_name": "uikit",
+        "category": "mobile_development",
+        "description": "UIKit: Apple framework for iOS user interfaces.",
+        "aliases": []
+    },
+    {
+        "name": "Expo",
+        "canonical_name": "expo",
+        "category": "mobile_development",
+        "description": "Expo: toolchain and services for React Native development.",
+        "aliases": []
+    },
+    {
+        "name": "Pytest",
+        "canonical_name": "pytest",
+        "category": "testing",
+        "description": "Pytest: Python automated testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "unittest",
+        "canonical_name": "unittest",
+        "category": "testing",
+        "description": "unittest: Python standard library unit testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "Jest",
+        "canonical_name": "jest",
+        "category": "testing",
+        "description": "Jest: JavaScript testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "Vitest",
+        "canonical_name": "vitest",
+        "category": "testing",
+        "description": "Vitest: Vite-compatible JavaScript testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "Playwright",
+        "canonical_name": "playwright",
+        "category": "testing",
+        "description": "Playwright: browser automation and end-to-end testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "Selenium",
+        "canonical_name": "selenium",
+        "category": "testing",
+        "description": "Selenium: browser automation toolkit.",
+        "aliases": []
+    },
+    {
+        "name": "Cypress",
+        "canonical_name": "cypress",
+        "category": "testing",
+        "description": "Cypress: web application testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "JUnit",
+        "canonical_name": "junit",
+        "category": "testing",
+        "description": "JUnit: Java unit testing framework.",
+        "aliases": []
+    },
+    {
+        "name": "Mockito",
+        "canonical_name": "mockito",
+        "category": "testing",
+        "description": "Mockito: Java mocking framework.",
+        "aliases": []
+    },
+    {
+        "name": "Postman",
+        "canonical_name": "postman",
+        "category": "testing",
+        "description": "Postman: API development and testing platform.",
+        "aliases": []
+    },
+    {
+        "name": "k6",
+        "canonical_name": "k6",
+        "category": "testing",
+        "description": "k6: load and performance testing tool.",
+        "aliases": []
+    },
+    {
+        "name": "REST",
+        "canonical_name": "rest",
+        "category": "system_design",
+        "description": "REST: architectural style for distributed web services.",
+        "aliases": []
+    },
+    {
+        "name": "GraphQL",
+        "canonical_name": "graphql",
+        "category": "system_design",
+        "description": "GraphQL: query language and execution model for APIs.",
+        "aliases": []
+    },
+    {
+        "name": "gRPC",
+        "canonical_name": "grpc",
+        "category": "system_design",
+        "description": "gRPC: remote procedure call framework using protocol buffers.",
+        "aliases": []
+    },
+    {
+        "name": "WebSocket",
+        "canonical_name": "websocket",
+        "category": "system_design",
+        "description": "WebSocket: protocol for bidirectional persistent communication.",
+        "aliases": []
+    },
+    {
+        "name": "Microservices",
+        "canonical_name": "microservices",
+        "category": "system_design",
+        "description": "Microservices: architecture using independently deployable services.",
+        "aliases": []
+    },
+    {
+        "name": "Event-driven Architecture",
+        "canonical_name": "event-driven architecture",
+        "category": "system_design",
+        "description": "Event-driven Architecture: architecture based on producing and consuming events.",
+        "aliases": []
+    },
+    {
+        "name": "Message Queue",
+        "canonical_name": "message queue",
+        "category": "system_design",
+        "description": "Message Queue: asynchronous communication mechanism between components.",
+        "aliases": []
+    },
+    {
+        "name": "RabbitMQ",
+        "canonical_name": "rabbitmq",
+        "category": "system_design",
+        "description": "RabbitMQ: message broker supporting asynchronous messaging.",
+        "aliases": []
+    },
+    {
+        "name": "Load Balancing",
+        "canonical_name": "load balancing",
+        "category": "system_design",
+        "description": "Load Balancing: distribution of traffic across service instances.",
+        "aliases": []
+    },
+    {
+        "name": "Caching",
+        "canonical_name": "caching",
+        "category": "system_design",
+        "description": "Caching: reuse of stored results to reduce repeated computation.",
+        "aliases": []
+    },
+    {
+        "name": "Rate Limiting",
+        "canonical_name": "rate limiting",
+        "category": "system_design",
+        "description": "Rate Limiting: control of request frequency to protect services.",
+        "aliases": []
+    },
+    {
+        "name": "CI/CD",
+        "canonical_name": "ci/cd",
+        "category": "system_design",
+        "description": "CI/CD: automated integration and delivery or deployment practices.",
+        "aliases": []
+    },
+    {
+        "name": "Pandas",
+        "canonical_name": "pandas",
+        "category": "data_analytics",
+        "description": "Pandas: Python library for tabular data manipulation.",
+        "aliases": []
+    },
+    {
+        "name": "NumPy",
+        "canonical_name": "numpy",
+        "category": "data_analytics",
+        "description": "NumPy: Python library for numerical arrays and computation.",
+        "aliases": []
+    },
+    {
+        "name": "Matplotlib",
+        "canonical_name": "matplotlib",
+        "category": "data_analytics",
+        "description": "Matplotlib: Python plotting library.",
+        "aliases": []
+    },
+    {
+        "name": "Seaborn",
+        "canonical_name": "seaborn",
+        "category": "data_analytics",
+        "description": "Seaborn: statistical visualization library for Python.",
+        "aliases": []
+    },
+    {
+        "name": "Polars",
+        "canonical_name": "polars",
+        "category": "data_analytics",
+        "description": "Polars: columnar dataframe processing library.",
+        "aliases": []
+    },
+    {
+        "name": "Power BI",
+        "canonical_name": "power bi",
+        "category": "data_analytics",
+        "description": "Power BI: Microsoft business intelligence and reporting platform.",
+        "aliases": []
+    },
+    {
+        "name": "Tableau",
+        "canonical_name": "tableau",
+        "category": "data_analytics",
+        "description": "Tableau: interactive data visualization and analytics platform.",
+        "aliases": []
+    },
+    {
+        "name": "Excel",
+        "canonical_name": "excel",
+        "category": "data_analytics",
+        "description": "Excel: spreadsheet application for analysis and modelling.",
+        "aliases": []
+    },
+    {
+        "name": "Jupyter",
+        "canonical_name": "jupyter",
+        "category": "data_analytics",
+        "description": "Jupyter: interactive computational notebook environment.",
+        "aliases": []
+    },
+    {
+        "name": "Photoshop",
+        "canonical_name": "photoshop",
+        "category": "design",
+        "description": "Photoshop is an image editing and graphic design application.",
+        "aliases": []
+    },
+    {
+        "name": "Figma",
+        "canonical_name": "figma",
+        "category": "design",
+        "description": "Figma: collaborative user interface design and prototyping tool.",
+        "aliases": []
+    },
+    {
+        "name": "Sketch",
+        "canonical_name": "sketch",
+        "category": "design",
+        "description": "Sketch: interface design and prototyping application.",
+        "aliases": []
+    },
+    {
+        "name": "Adobe Illustrator",
+        "canonical_name": "adobe illustrator",
+        "category": "design",
+        "description": "Adobe Illustrator: vector graphics design application.",
+        "aliases": []
+    },
+    {
+        "name": "Accessibility",
+        "canonical_name": "accessibility",
+        "category": "design",
+        "description": "Accessibility: design of interfaces usable by people with disabilities.",
+        "aliases": []
+    },
+    {
+        "name": "Data Structures and Algorithms",
+        "canonical_name": "data structures and algorithms",
+        "category": "cs_fundamentals",
+        "description": "Data Structures and Algorithms: organization of data and efficient computational procedures.",
+        "aliases": [
+            "dsa"
+        ]
+    },
+    {
+        "name": "Object-Oriented Programming",
+        "canonical_name": "object-oriented programming",
+        "category": "cs_fundamentals",
+        "description": "Object-Oriented Programming: programming paradigm based on objects and encapsulation.",
+        "aliases": [
+            "oop"
+        ]
+    },
+    {
+        "name": "Operating Systems",
+        "canonical_name": "operating systems",
+        "category": "cs_fundamentals",
+        "description": "Operating Systems: software managing hardware and application execution.",
+        "aliases": []
+    },
+    {
+        "name": "Computer Networking",
+        "canonical_name": "computer networking",
+        "category": "cs_fundamentals",
+        "description": "Computer Networking: principles of communication between networked computers.",
+        "aliases": []
+    },
+    {
+        "name": "Database Management Systems",
+        "canonical_name": "database management systems",
+        "category": "cs_fundamentals",
+        "description": "Database Management Systems: principles of database storage and query processing.",
+        "aliases": [
+            "dbms"
+        ]
+    },
+    {
+        "name": "Concurrency",
+        "canonical_name": "concurrency",
+        "category": "cs_fundamentals",
+        "description": "Concurrency: coordination of overlapping computational tasks.",
+        "aliases": []
+    },
+    {
+        "name": "Distributed Systems",
+        "canonical_name": "distributed systems",
+        "category": "cs_fundamentals",
+        "description": "Distributed Systems: computing systems composed of communicating independent nodes.",
+        "aliases": []
+    }
+]

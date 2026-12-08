@@ -1,5 +1,10 @@
+from .skill_aliases import SKILL_ALIASES
+
+
 def normalize_skill(skill):
-    return skill.strip().casefold()
+    normalized = skill.strip().casefold()
+
+    return SKILL_ALIASES.get(normalized, normalized)
 
 
 def analyze_skill_gap(user_skills, required_skills):

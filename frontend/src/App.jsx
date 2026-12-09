@@ -6,6 +6,7 @@ import Skills from './Skills'
 import Interviews from './Interviews'
 import Profile from './Profile'
 import Register from './Register'
+import Analyzer from './Analyzer'
 
 
 
@@ -118,7 +119,7 @@ if (!isLoggedIn) {
 
         
 <nav className="space-y-2 md:space-y-3 grid grid-cols-2 md:grid-cols-1 gap-2 md:gap-0">
-  {['Dashboard', 'Applications', 'My Skills', 'Interviews', 'Profile'].map((page) => (
+  {['Dashboard', 'Applications', 'My Skills', 'Interviews', 'AI Analyzer', 'Profile'].map((page) => (
     <button
       key={page}
       onClick={() => setActivePage(page)}
@@ -409,6 +410,8 @@ if (!isLoggedIn) {
 {activePage === 'Interviews' && <Interviews />}
 
 
+
+{activePage === 'AI Analyzer' && <Analyzer />}
 {activePage === 'Profile' && <Profile />}
     
 

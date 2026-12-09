@@ -169,12 +169,15 @@ async function handleSave() {
 
             </div>
 
-      <button
-        onClick={handleSave}
-        className="mt-6 w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
-      >
-        Save Changes
-      </button>
+      
+<button
+  onClick={handleSave}
+  disabled={saving}
+  className="mt-6 w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+>
+  {saving ? 'Saving...' : 'Save Changes'}
+</button>
+
     </div>
   )
 }

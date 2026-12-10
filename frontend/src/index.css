@@ -1,1 +1,44 @@
+
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+
+  --color-primary: #263C3A;
+  --color-primary-hover: #1B2E2C;
+  --color-sage: #B8C8BF;
+  --color-terracotta: #B66D50;
+  --color-linen: #F5F1E8;
+  --color-surface: #FFFDFA;
+  --color-border: #DDD9D0;
+  --color-muted: #64716C;
+  --color-ink: #263C3A;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--color-linen);
+  color: var(--color-ink);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-sage);
+  color: var(--color-primary);
+}

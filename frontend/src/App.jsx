@@ -1,3 +1,16 @@
+import {
+  LayoutDashboard,
+  BriefcaseBusiness,
+  Layers,
+  CalendarDays,
+  Sparkles,
+  UserRound,
+  LogOut,
+  GraduationCap,
+} from 'lucide-react'
+
+
+
 import { useState, useEffect } from 'react'
 import api from './api/axios'
 import Applications from './Applications'
@@ -8,9 +21,20 @@ import Profile from './Profile'
 import Register from './Register'
 import Analyzer from './Analyzer'
 
+const navigationItems = [
+  { name: 'Dashboard', icon: LayoutDashboard },
+  { name: 'Applications', icon: BriefcaseBusiness },
+  { name: 'My Skills', icon: Layers },
+  { name: 'Interviews', icon: CalendarDays },
+  { name: 'AI Analyzer', icon: Sparkles },
+  { name: 'Profile', icon: UserRound },
+]
+
 
 
 function App() {
+
+  
   const [isLoggedIn, setIsLoggedIn] = useState(
     Boolean(localStorage.getItem('accessToken'))
   )
@@ -109,38 +133,63 @@ if (!isLoggedIn) {
 
 
   return (
-   <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+  <div className="min-h-screen bg-linen flex flex-col md:flex-row">
 
       {/* Sidebar */}
-     <aside className="w-full md:w-64 bg-slate-900 text-white md:min-h-screen p-4 md:p-6">
-        <h1 className="text-2xl font-bold mb-10">
-          Skill<span className="text-blue-400">Sync</span>
-        </h1>
+     
+<aside className="w-full md:w-64 bg-primary text-white md:sticky md:top-0 md:h-screen md:overflow-y-auto p-5 flex flex-col shrink-0">
 
-        
-<nav className="space-y-2 md:space-y-3 grid grid-cols-2 md:grid-cols-1 gap-2 md:gap-0">
-  {['Dashboard', 'Applications', 'My Skills', 'Interviews', 'AI Analyzer', 'Profile'].map((page) => (
-    <button
-      key={page}
-      onClick={() => setActivePage(page)}
-     className={`block w-full text-left p-2 md:p-3 text-sm md:text-base rounded-lg transition ${
-        activePage === page
-          ? 'bg-blue-600 text-white'
-          : 'text-white hover:bg-slate-800'
-      }`}
-    >
-      {page}
-    </button>
-  ))}
-</nav>
-<button
-  onClick={handleLogout}
-  className="w-full text-left p-3 mt-6 rounded-lg text-red-400 hover:bg-slate-800"
->
-  Logout
-</button>
+  <div className="flex items-center gap-3 mb-10">
+    <div className="bg-sage text-primary p-2 rounded-xl">
+      <GraduationCap size={26} />
+    </div>
 
-      </aside> 
+    <div>
+      <h1 className="text-xl font-bold">
+        Skill<span className="text-sage">Sync</span>
+      </h1>
+      <p className="text-xs text-sage">
+        Your career companion
+      </p>
+    </div>
+  </div>
+
+  <p className="text-xs font-semibold tracking-widest text-sage mb-4">
+    WORKSPACE
+  </p>
+
+  <nav className="grid grid-cols-2 md:grid-cols-1 gap-2">
+    {navigationItems.map(({ name, icon: Icon }) => (
+      <button
+        key={name}
+        onClick={() => setActivePage(name)}
+        aria-current={activePage === name ? 'page' : undefined}
+        className={`flex items-center gap-3 w-full text-left px-4 py-3 text-sm rounded-xl transition-colors ${
+          activePage === name
+            ? 'bg-sage text-primary font-semibold'
+            : 'text-white/80 hover:bg-white/10 hover:text-white'
+        }`}
+      >
+        <Icon size={19} />
+        {name}
+      </button>
+    ))}
+  </nav>
+
+  <div className="mt-auto pt-8">
+    <div className="border-t border-white/15 pt-4">
+      <button
+        onClick={handleLogout}
+        className="flex items-center gap-3 w-full text-left px-4 py-3 rounded-xl text-white/80 hover:bg-white/10 transition-colors"
+      >
+        <LogOut size={19} />
+        Logout
+      </button>
+    </div>
+  </div>
+
+</aside>
+
 
       {/* Main Content */}
       <main className="flex-1 p-4 md:p-8 min-w-0">

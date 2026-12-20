@@ -25,4 +25,5 @@ urlpatterns = [
     path('api/interviews/', include('interviews.urls')),
     path('api/users/', include('users.urls')),
     path("api/analyzer/", include("analyzer.urls")),
+    path("api/resume/", include("resume_parser.urls")),
 ]

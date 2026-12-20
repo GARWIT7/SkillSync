@@ -7,6 +7,7 @@ import {
   UserRound,
   LogOut,
   GraduationCap,
+  FileText,
 } from 'lucide-react'
 
 
@@ -20,6 +21,7 @@ import Interviews from './Interviews'
 import Profile from './Profile'
 import Register from './Register'
 import Analyzer from './Analyzer'
+import ResumeImport from './ResumeImport'
 
 const navigationItems = [
   { name: 'Dashboard', icon: LayoutDashboard },
@@ -27,6 +29,7 @@ const navigationItems = [
   { name: 'My Skills', icon: Layers },
   { name: 'Interviews', icon: CalendarDays },
   { name: 'AI Analyzer', icon: Sparkles },
+  { name: 'Resume Import', icon: FileText },
   { name: 'Profile', icon: UserRound },
 ]
 
@@ -461,6 +464,7 @@ if (!isLoggedIn) {
 
 
 {activePage === 'AI Analyzer' && <Analyzer />}
+{activePage === 'Resume Import' && <ResumeImport />}
 {activePage === 'Profile' && <Profile />}
     
 

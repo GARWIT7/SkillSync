@@ -1,8 +1,7 @@
+
 from django.db import models
-
-# Create your models here.
-
 from django.conf import settings
+from django.db.models.functions import Lower
 
 
 class Skill(models.Model):
@@ -32,9 +31,20 @@ class Skill(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'skill_name'],
-                name='unique_skill_per_user'
-            )
+                Lower('skill_name'),
+                'user',
+                name='unique_skill_per_user_ci'
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    proficiency__in=[
+                        'BEGINNER',
+                        'INTERMEDIATE',
+                        'ADVANCED',
+                    ]
+                ),
+                name='valid_skill_proficiency'
+            ),
         ]
 
     def __str__(self):

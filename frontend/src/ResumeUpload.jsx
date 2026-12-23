@@ -1,4 +1,4 @@
-
+﻿
 import { useRef, useState } from 'react'
 import {
   UploadCloud,
@@ -153,7 +153,7 @@ function ResumeUpload({ onUpload, loading, error }) {
             </button>
 
             <p className="text-xs text-foreground-muted mt-4">
-              PDF or DOCX Â· Maximum 5 MB
+              PDF or DOCX | Maximum 5 MB
             </p>
 
           </div>

@@ -2,8 +2,8 @@
 function LearningRecommendations({ recommendations }) {
 
   const priorityStyles = {
-    HIGH: 'bg-red-50 text-red-700',
-    MEDIUM: 'bg-amber-50 text-amber-700'
+    HIGH: 'bg-danger-soft text-danger',
+    MEDIUM: 'bg-interview-soft text-interview'
   }
 
   const learningTypes = {
@@ -13,19 +13,19 @@ function LearningRecommendations({ recommendations }) {
   }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-5">
+    <section className="bg-carbon-card border border-carbon-border rounded-panel  p-5">
 
-      <h3 className="text-lg font-semibold text-slate-800">
+      <h3 className="text-lg font-semibold text-foreground">
         Personalized Learning Roadmap
       </h3>
 
-      <p className="text-sm text-slate-500 mt-2 mb-5">
+      <p className="text-sm text-foreground-muted mt-2 mb-5">
         Prioritize your learning based on job requirements
         and existing knowledge.
       </p>
 
       {recommendations.length === 0 && (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-foreground-muted">
           No additional learning recommendations.
         </p>
       )}
@@ -36,36 +36,36 @@ function LearningRecommendations({ recommendations }) {
 
           <div
             key={item.skill}
-            className="border border-slate-200 rounded-lg p-4"
+            className="border border-carbon-border rounded-control p-4"
           >
 
             <div className="flex items-start justify-between gap-3">
 
               <div className="flex items-center gap-3">
 
-                <span className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-semibold">
+                <span className="w-8 h-8 rounded-full bg-learning-soft text-learning flex items-center justify-center font-semibold">
                   {index + 1}
                 </span>
 
-                <h4 className="font-semibold text-slate-800">
+                <h4 className="font-semibold text-foreground">
                   {item.skill}
                 </h4>
 
               </div>
 
               <span
-                className={`px-3 py-1 rounded-full text-xs font-medium ${priorityStyles[item.priority] || 'bg-slate-100 text-slate-700'}`}
+                className={`px-3 py-1 rounded-full text-xs font-medium ${priorityStyles[item.priority] || 'bg-carbon-elevated text-foreground'}`}
               >
                 {item.priority} Priority
               </span>
 
             </div>
 
-            <p className="text-xs font-medium text-blue-600 mt-3">
+            <p className="text-xs font-medium text-learning mt-3">
               {learningTypes[item.learning_type] || item.learning_type}
             </p>
 
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+            <p className="text-sm text-foreground-muted mt-2 leading-relaxed">
               {item.recommendation}
             </p>
 

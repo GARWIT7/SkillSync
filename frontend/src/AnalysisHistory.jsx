@@ -90,18 +90,18 @@ function AnalysisHistory({
   }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-5">
+    <section className="bg-carbon-card border border-carbon-border rounded-panel  p-5">
 
-      <h3 className="text-xl font-semibold text-slate-800">
+      <h3 className="text-xl font-semibold text-foreground">
         Analysis History
       </h3>
 
-      <p className="text-sm text-slate-500 mt-2 mb-5">
+      <p className="text-sm text-foreground-muted mt-2 mb-5">
         View and manage your previous skill gap analyses.
       </p>
 
       {loading && (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-foreground-muted">
           Loading analysis history...
         </p>
       )}
@@ -109,14 +109,14 @@ function AnalysisHistory({
       {error && (
         <div
           role="alert"
-          className="bg-red-50 text-red-600 rounded-lg p-3 mb-4"
+          className="bg-danger-soft text-danger rounded-control p-3 mb-4"
         >
           {error}
         </div>
       )}
 
       {!loading && !error && history.length === 0 && (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-foreground-muted">
           No analyses yet. Generate your first analysis
           to get started.
         </p>
@@ -129,31 +129,31 @@ function AnalysisHistory({
 
             <div
               key={item.id}
-              className="border border-slate-200 rounded-lg p-4"
+              className="border border-carbon-border rounded-control p-4"
             >
 
               <div className="flex justify-between items-start gap-3">
 
                 <div>
-                  <h4 className="font-semibold text-slate-800">
+                  <h4 className="font-semibold text-foreground">
                     {item.job_title}
                   </h4>
 
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-foreground-muted mt-1">
                     {new Date(item.created_at).toLocaleDateString()}
                   </p>
                 </div>
 
-                <span className="text-2xl font-bold text-blue-600">
+                <span className="text-2xl font-bold text-ai">
                   {item.match_score}%
                 </span>
 
               </div>
 
-              <div className="w-full h-2 bg-slate-200 rounded-full mt-4">
+              <div className="w-full h-2 bg-carbon-elevated rounded-full mt-4">
 
                 <div
-                  className="h-full bg-blue-500 rounded-full"
+                  className="h-full bg-ai rounded-full"
                   style={{ width: `${item.match_score}%` }}
                 />
 
@@ -165,7 +165,7 @@ function AnalysisHistory({
                   type="button"
                   onClick={() => onSelect(item)}
                   disabled={deletingId === item.id}
-                  className="px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg disabled:opacity-50"
+                  className="px-4 py-2 text-sm font-medium text-ai bg-ai-soft hover:bg-ai/20 rounded-control disabled:opacity-50"
                 >
                   View Analysis
                 </button>
@@ -174,7 +174,7 @@ function AnalysisHistory({
                   type="button"
                   onClick={() => handleDelete(item.id)}
                   disabled={deletingId !== null}
-                  className="px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg disabled:opacity-50"
+                  className="px-4 py-2 text-sm font-medium text-danger hover:bg-danger-soft rounded-control disabled:opacity-50"
                 >
                   {deletingId === item.id
                     ? 'Deleting...'

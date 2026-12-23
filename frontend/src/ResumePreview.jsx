@@ -341,21 +341,21 @@ function ResumePreview({
 
       {/* Review Header */}
 
-      <section className="bg-surface border border-border rounded-2xl shadow-sm p-4 md:p-6">
+      <section className="bg-carbon-card border border-carbon-border rounded-panel  p-4 md:p-6">
 
         <div className="flex items-start gap-3">
 
           <CheckCircle2
             size={26}
-            className="text-green-600 shrink-0"
+            className="text-success shrink-0"
           />
 
           <div>
-            <h3 className="text-xl font-bold text-primary">
+            <h3 className="text-xl font-bold text-resume">
               Review Resume Information
             </h3>
 
-            <p className="text-sm text-muted mt-2">
+            <p className="text-sm text-foreground-muted mt-2">
               Review and correct the information extracted
               from your resume before importing it.
             </p>
@@ -368,20 +368,20 @@ function ResumePreview({
 
       {/* Profile Information */}
 
-      <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <section className="rounded-panel border border-carbon-border bg-carbon-card p-5 sm:p-6">
 
         <div className="mb-5 flex items-center gap-3">
 
-          <div className="rounded-xl bg-sage/30 p-3">
-            <UserRound className="h-5 w-5 text-primary" />
+          <div className="rounded-panel bg-resume-soft p-3">
+            <UserRound className="h-5 w-5 text-resume" />
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-ink">
+            <h3 className="text-lg font-semibold text-foreground">
               Profile Information
             </h3>
 
-            <p className="text-sm text-muted">
+            <p className="text-sm text-foreground-muted">
               Compare your current and extracted information.
             </p>
           </div>
@@ -412,12 +412,12 @@ function ResumePreview({
             return (
               <div
                 key={item.field}
-                className="rounded-xl border border-border p-4"
+                className="rounded-panel border border-carbon-border p-4"
               >
 
                 <label
                   htmlFor={`resume-${item.field}`}
-                  className="mb-3 block text-sm font-semibold text-ink"
+                  className="mb-3 block text-sm font-semibold text-foreground"
                 >
                   {item.label}
                 </label>
@@ -425,17 +425,17 @@ function ResumePreview({
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
                   <div>
-                    <p className="mb-1.5 text-xs font-medium text-muted">
+                    <p className="mb-1.5 text-xs font-medium text-foreground-muted">
                       Current value
                     </p>
 
-                    <div className="min-h-11 break-words rounded-lg border border-border bg-linen px-3 py-2.5 text-sm text-muted">
+                    <div className="min-h-11 break-words rounded-control border border-carbon-border bg-carbon-elevated px-3 py-2.5 text-sm text-foreground-muted">
                       {currentValue || 'Not provided'}
                     </div>
                   </div>
 
                   <div>
-                    <p className="mb-1.5 text-xs font-medium text-muted">
+                    <p className="mb-1.5 text-xs font-medium text-foreground-muted">
                       Extracted value
                     </p>
 
@@ -453,7 +453,7 @@ function ResumePreview({
                           event.target.value
                         )
                       }
-                      className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 disabled:opacity-60"
+                      className="w-full rounded-control border border-carbon-border bg-carbon-card px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-resume focus:ring-2 focus:ring-resume/20 disabled:opacity-60"
                     />
                   </div>
 
@@ -461,7 +461,7 @@ function ResumePreview({
 
                 {canOverwrite ? (
 
-                  <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-lg bg-sage/20 p-3">
+                  <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-control bg-resume-soft p-3">
 
                     <input
                       type="checkbox"
@@ -470,10 +470,10 @@ function ResumePreview({
                       onChange={() =>
                         handleOverwriteToggle(item.field)
                       }
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-resume"
                     />
 
-                    <span className="text-sm text-ink">
+                    <span className="text-sm text-foreground">
                       Replace existing {item.label.toLowerCase()}
                     </span>
 
@@ -481,7 +481,7 @@ function ResumePreview({
 
                 ) : currentValue && currentValue === newValue ? (
 
-                  <div className="mt-3 flex items-center gap-2 text-xs text-emerald-700">
+                  <div className="mt-3 flex items-center gap-2 text-xs text-success">
 
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
 
@@ -491,13 +491,13 @@ function ResumePreview({
 
                 ) : !currentValue && newValue ? (
 
-                  <p className="mt-3 text-xs text-muted">
+                  <p className="mt-3 text-xs text-foreground-muted">
                     This empty profile field will be filled.
                   </p>
 
                 ) : (
 
-                  <p className="mt-3 text-xs text-muted">
+                  <p className="mt-3 text-xs text-foreground-muted">
                     No new value to import.
                   </p>
 
@@ -509,17 +509,17 @@ function ResumePreview({
 
         </div>
 
-        <div className="mt-5 flex items-start gap-3 rounded-xl bg-sage/20 p-4">
+        <div className="mt-5 flex items-start gap-3 rounded-panel bg-resume-soft p-4">
 
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-resume" />
 
           <div>
-            <p className="text-sm font-semibold text-ink">
+            <p className="text-sm font-semibold text-foreground">
               {overwriteFields.filter(canOverwriteField).length}
               {' '}profile replacements approved
             </p>
 
-            <p className="mt-1 text-xs leading-relaxed text-muted">
+            <p className="mt-1 text-xs leading-relaxed text-foreground-muted">
               Empty profile fields will be filled automatically
               when you confirm the import. Existing information
               will only be replaced when explicitly approved.
@@ -535,20 +535,20 @@ function ResumePreview({
 
       {/* Technical Skills */}
 
-      <section className="bg-surface border border-border rounded-2xl shadow-sm p-4 md:p-6">
+      <section className="bg-carbon-card border border-carbon-border rounded-panel  p-4 md:p-6">
 
         <div className="flex items-center gap-3 mb-5">
 
-          <div className="rounded-xl bg-sage/30 p-3">
-            <Layers className="h-5 w-5 text-primary" />
+          <div className="rounded-panel bg-resume-soft p-3">
+            <Layers className="h-5 w-5 text-resume" />
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-ink">
+            <h3 className="text-lg font-semibold text-foreground">
               Technical Skills
             </h3>
 
-            <p className="text-sm text-muted">
+            <p className="text-sm text-foreground-muted">
               Select the skills you want to import and review
               their proficiency levels.
             </p>
@@ -560,32 +560,32 @@ function ResumePreview({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
 
-          <div className="rounded-xl bg-linen border border-border p-4">
-            <p className="text-xs text-muted">
+          <div className="rounded-panel bg-carbon-elevated border border-carbon-border p-4">
+            <p className="text-xs text-foreground-muted">
               Total Skills
             </p>
 
-            <p className="text-2xl font-bold text-primary mt-1">
+            <p className="text-2xl font-bold text-resume mt-1">
               {skills.length}
             </p>
           </div>
 
-          <div className="rounded-xl bg-sage/20 border border-border p-4">
-            <p className="text-xs text-muted">
+          <div className="rounded-panel bg-resume-soft border border-carbon-border p-4">
+            <p className="text-xs text-foreground-muted">
               Selected Skills
             </p>
 
-            <p className="text-2xl font-bold text-primary mt-1">
+            <p className="text-2xl font-bold text-resume mt-1">
               {selectedCount}
             </p>
           </div>
 
-          <div className="rounded-xl bg-linen border border-border p-4">
-            <p className="text-xs text-muted">
+          <div className="rounded-panel bg-carbon-elevated border border-carbon-border p-4">
+            <p className="text-xs text-foreground-muted">
               Already Existing
             </p>
 
-            <p className="text-2xl font-bold text-primary mt-1">
+            <p className="text-2xl font-bold text-resume mt-1">
               {existingCount}
             </p>
           </div>
@@ -606,7 +606,7 @@ function ResumePreview({
               )
             }
             onClick={() => handleSelectAll(true)}
-            className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-primary hover:bg-linen disabled:opacity-50"
+            className="rounded-control border border-carbon-border px-4 py-2 text-sm font-medium text-resume hover:bg-carbon-elevated disabled:opacity-50"
           >
             Select All
           </button>
@@ -615,7 +615,7 @@ function ResumePreview({
             type="button"
             disabled={loading || selectedCount === 0}
             onClick={() => handleSelectAll(false)}
-            className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-primary hover:bg-linen disabled:opacity-50"
+            className="rounded-control border border-carbon-border px-4 py-2 text-sm font-medium text-resume hover:bg-carbon-elevated disabled:opacity-50"
           >
             Deselect All
           </button>
@@ -628,7 +628,7 @@ function ResumePreview({
 
           {skills.length === 0 ? (
 
-            <div className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted">
+            <div className="rounded-panel border border-dashed border-carbon-border p-6 text-center text-sm text-foreground-muted">
               No skills available. You can add skills manually below.
             </div>
 
@@ -638,10 +638,10 @@ function ResumePreview({
 
               <div
                 key={skill.skill_name}
-                className={`flex flex-col gap-3 rounded-xl border border-border p-3 sm:flex-row sm:items-center ${
+                className={`flex flex-col gap-3 rounded-panel border border-carbon-border p-3 sm:flex-row sm:items-center ${
                   skill.already_exists
-                    ? 'bg-linen'
-                    : 'bg-surface'
+                    ? 'bg-carbon-elevated'
+                    : 'bg-carbon-card'
                 }`}
               >
 
@@ -660,18 +660,18 @@ function ResumePreview({
                     onChange={() =>
                       handleSkillToggle(skill.skill_name)
                     }
-                    className="h-4 w-4 shrink-0 accent-primary disabled:opacity-50"
+                    className="h-4 w-4 shrink-0 accent-resume disabled:opacity-50"
                   />
 
                   <div className="min-w-0">
 
-                    <p className="break-words text-sm font-semibold text-ink">
+                    <p className="break-words text-sm font-semibold text-foreground">
                       {skill.skill_name}
                     </p>
 
                     {skill.already_exists && (
 
-                      <span className="mt-1 inline-flex items-center gap-1 text-xs text-muted">
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs text-foreground-muted">
 
                         <ShieldCheck size={14} />
 
@@ -701,7 +701,7 @@ function ResumePreview({
                         event.target.value
                       )
                     }
-                    className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-primary disabled:opacity-60 sm:flex-none"
+                    className="min-w-0 flex-1 rounded-control border border-carbon-border bg-carbon-card px-3 py-2 text-xs font-medium text-resume disabled:opacity-60 sm:flex-none"
                   >
 
                     {PROFICIENCY_LEVELS.map((level) => (
@@ -732,7 +732,7 @@ function ResumePreview({
                     onClick={() =>
                       handleRemoveSkill(skill.skill_name)
                     }
-                    className="shrink-0 rounded-lg p-2 text-muted transition hover:bg-red-50 hover:text-red-600 disabled:opacity-30"
+                    className="shrink-0 rounded-control p-2 text-foreground-muted transition hover:bg-danger-soft hover:text-danger disabled:opacity-30"
                   >
 
                     <X size={18} />
@@ -751,11 +751,11 @@ function ResumePreview({
 
         {/* Add Missing Skill */}
 
-        <div className="mt-5 border-t border-border pt-5">
+        <div className="mt-5 border-t border-carbon-border pt-5">
 
           <label
             htmlFor="new-resume-skill"
-            className="mb-2 block text-sm font-semibold text-primary"
+            className="mb-2 block text-sm font-semibold text-resume"
           >
             Add a Missing Skill
           </label>
@@ -781,14 +781,14 @@ function ResumePreview({
                   }
                 }
               }}
-              className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-4 py-3 text-sm text-primary outline-none focus:border-primary disabled:opacity-60"
+              className="min-w-0 flex-1 rounded-panel border border-carbon-border bg-carbon-card px-4 py-3 text-sm text-resume outline-none focus:border-resume disabled:opacity-60"
             />
 
             <button
               type="button"
               disabled={loading}
               onClick={handleAddSkill}
-              className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-panel bg-resume px-5 py-3 text-sm font-semibold text-carbon hover:bg-resume/85 disabled:opacity-50"
             >
 
               <Plus size={18} />
@@ -799,7 +799,7 @@ function ResumePreview({
 
           </div>
 
-          <p className="mt-2 text-xs text-muted">
+          <p className="mt-2 text-xs text-foreground-muted">
             Manually added skills start at Beginner proficiency.
             You can change their proficiency before importing.
           </p>
@@ -808,11 +808,11 @@ function ResumePreview({
 
         {/* Existing Skill Protection Notice */}
 
-        <div className="mt-5 flex items-start gap-3 rounded-xl bg-sage/20 p-4">
+        <div className="mt-5 flex items-start gap-3 rounded-panel bg-resume-soft p-4">
 
-          <ShieldCheck className="h-5 w-5 shrink-0 text-primary" />
+          <ShieldCheck className="h-5 w-5 shrink-0 text-resume" />
 
-          <p className="text-xs leading-relaxed text-muted">
+          <p className="text-xs leading-relaxed text-foreground-muted">
             Skills already present in your profile are protected.
             Their existing proficiency levels will not be changed
             during the resume import.
@@ -825,9 +825,9 @@ function ResumePreview({
 
       {/* Final Confirmation */}
 
-      <section className="bg-surface border border-border rounded-2xl shadow-sm p-4 md:p-6 space-y-5">
+      <section className="bg-carbon-card border border-carbon-border rounded-panel  p-4 md:p-6 space-y-5">
 
-        <h3 className="text-xl font-bold text-primary">
+        <h3 className="text-xl font-bold text-resume">
           Confirm Import
         </h3>
 
@@ -840,10 +840,10 @@ function ResumePreview({
             onChange={(e) =>
               setConfirmed(e.target.checked)
             }
-            className="w-4 h-4 mt-1 accent-primary shrink-0"
+            className="w-4 h-4 mt-1 accent-resume shrink-0"
           />
 
-          <span className="text-sm text-muted">
+          <span className="text-sm text-foreground-muted">
             I have reviewed the profile information,
             approved profile replacements and selected
             skills, and I confirm this import.
@@ -855,7 +855,7 @@ function ResumePreview({
 
           <div
             role="alert"
-            className="bg-red-50 border border-red-200 text-red-600 rounded-xl p-4 text-sm"
+            className="bg-danger-soft border border-danger/20 text-danger rounded-panel p-4 text-sm"
           >
             {localError || error}
           </div>
@@ -868,7 +868,7 @@ function ResumePreview({
             type="button"
             disabled={loading}
             onClick={onBack}
-            className="flex items-center justify-center gap-2 border border-border rounded-xl px-5 py-3 font-medium text-primary hover:bg-linen disabled:opacity-50"
+            className="flex items-center justify-center gap-2 border border-carbon-border rounded-panel px-5 py-3 font-medium text-resume hover:bg-carbon-elevated disabled:opacity-50"
           >
 
             <ArrowLeft size={18} />
@@ -880,7 +880,7 @@ function ResumePreview({
           <button
             type="submit"
             disabled={!confirmed || loading}
-            className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white rounded-xl px-6 py-3 font-semibold disabled:opacity-50"
+            className="flex items-center justify-center gap-2 bg-resume hover:bg-resume/85 text-carbon rounded-panel px-6 py-3 font-semibold disabled:opacity-50"
           >
 
             {loading ? (
@@ -888,7 +888,7 @@ function ResumePreview({
               <>
                 <LoaderCircle
                   size={19}
-                  className="animate-spin"
+                  className="animate-spin motion-reduce:animate-none"
                 />
 
                 Importing...

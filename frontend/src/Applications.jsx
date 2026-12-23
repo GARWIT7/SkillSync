@@ -1,10 +1,88 @@
-
 import { useState, useEffect } from 'react'
+
+import {
+  BriefcaseBusiness,
+  Building2,
+  MapPin,
+  Plus,
+  Search,
+  Pencil,
+  Trash2,
+  CalendarDays,
+  CircleCheck,
+  CircleX,
+  CircleAlert,
+  RefreshCw,
+} from 'lucide-react'
+
 import api from './api/axios'
 
+import Card from './components/ui/Card'
+import Button from './components/ui/Button'
+import Badge from './components/ui/Badge'
+import Input from './components/ui/Input'
+import Modal from './components/ui/Modal'
+import PageHeader from './components/ui/PageHeader'
+import EmptyState from './components/ui/EmptyState'
+import LoadingSpinner from './components/ui/LoadingSpinner'
 
+const statuses = [
+  {
+    value: 'APPLIED',
+    label: 'Applied',
+    icon: BriefcaseBusiness,
+    color: 'text-application',
+    background: 'bg-application-soft',
+  },
+  {
+    value: 'INTERVIEW',
+    label: 'Interview',
+    icon: CalendarDays,
+    color: 'text-interview',
+    background: 'bg-interview-soft',
+  },
+  {
+    value: 'SELECTED',
+    label: 'Selected',
+    icon: CircleCheck,
+    color: 'text-success',
+    background: 'bg-success-soft',
+  },
+  {
+    value: 'REJECTED',
+    label: 'Rejected',
+    icon: CircleX,
+    color: 'text-danger',
+    background: 'bg-danger-soft',
+  },
+]
 
+const initialForm = {
+  company: '',
+  position: '',
+  location: '',
+  status: 'APPLIED',
+}
 
+const selectClassName = `
+  w-full min-h-11 rounded-control
+  border border-carbon-border
+  bg-carbon-elevated text-foreground
+  px-3 py-2.5 text-sm
+  focus:border-brand
+  disabled:opacity-50
+  disabled:cursor-not-allowed
+`
+
+function formatApplication(app) {
+  return {
+    id: app.id,
+    company: app.company_name,
+    position: app.job_title,
+    location: app.location,
+    status: app.status,
+  }
+}
 
 function Applications() {
   const [applications, setApplications] = useState([])
@@ -12,346 +90,799 @@ function Applications() {
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
 
-useEffect(() => {
-
-  async function fetchApplications() {
-    setLoading(true)
-    try {
-      setError('')
-      const response = await api.get('applications/')
-
-      const formattedApplications = response.data.map((app) => ({
-        id: app.id,
-        company: app.company_name,
-        position: app.job_title,
-        location: app.location,
-        status: app.status,
-      }))
-
-      setApplications(formattedApplications)
-    } catch (error) {
-      
-      console.error('Error fetching applications:', error)
-      setError('Failed to load applications. Please try again.')
-    }finally {
-    setLoading(false)
-  }
-  }
-
-  fetchApplications()
-}, [retry])
-
-
-
-  
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
 
+  const [formOpen, setFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
+  const [formData, setFormData] = useState(initialForm)
+  const [formError, setFormError] = useState('')
+  const [saving, setSaving] = useState(false)
 
-  const [company, setCompany] = useState('')
-  const [position, setPosition] = useState('')
-  const [location, setLocation] = useState('')
-  const [status, setStatus] = useState('APPLIED')
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
 
- async function handleSubmit(e) {
-  e.preventDefault()
+  const [updatingId, setUpdatingId] = useState(null)
+  const [actionError, setActionError] = useState('')
 
-  const applicationData = {
-    company_name: company,
-    job_title: position,
-    location: location,
-    status: status,
+  useEffect(() => {
+    let cancelled = false
+
+    async function fetchApplications() {
+      setLoading(true)
+      setError('')
+
+      try {
+        const response = await api.get('applications/')
+
+        if (!cancelled) {
+          setApplications(
+            response.data.map(formatApplication)
+          )
+        }
+      } catch {
+        if (!cancelled) {
+          setError(
+            'Failed to load applications. Please try again.'
+          )
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false)
+        }
+      }
+    }
+
+    fetchApplications()
+
+    return () => {
+      cancelled = true
+    }
+  }, [retry])
+
+  const isBusy =
+    saving || deleting || updatingId !== null
+
+  function openAddModal() {
+    setEditingId(null)
+    setFormData({ ...initialForm })
+    setFormError('')
+    setFormOpen(true)
   }
 
-  try {
-    if (editingId !== null) {
-      const response = await api.patch(
-        `applications/${editingId}/`,
-        applicationData
+  function openEditModal(app) {
+    setEditingId(app.id)
+
+    setFormData({
+      company: app.company,
+      position: app.position,
+      location: app.location,
+      status: app.status,
+    })
+
+    setFormError('')
+    setFormOpen(true)
+  }
+
+  function closeFormModal() {
+    if (saving) return
+
+    setFormOpen(false)
+    setEditingId(null)
+    setFormData({ ...initialForm })
+    setFormError('')
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }))
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+
+    if (isBusy) return
+
+    const applicationData = {
+      company_name: formData.company.trim(),
+      job_title: formData.position.trim(),
+      location: formData.location.trim(),
+      status: formData.status,
+    }
+
+    if (
+      !applicationData.company_name ||
+      !applicationData.job_title ||
+      !applicationData.location
+    ) {
+      setFormError('Please complete all required fields.')
+      return
+    }
+
+    setSaving(true)
+    setFormError('')
+    setActionError('')
+
+    try {
+      if (editingId !== null) {
+        const response = await api.patch(
+          `applications/${editingId}/`,
+          applicationData
+        )
+
+        const updated = formatApplication(response.data)
+
+        setApplications((prev) =>
+          prev.map((app) =>
+            app.id === editingId ? updated : app
+          )
+        )
+      } else {
+        const response = await api.post(
+          'applications/',
+          applicationData
+        )
+
+        setApplications((prev) => [
+          formatApplication(response.data),
+          ...prev,
+        ])
+      }
+
+      setFormOpen(false)
+      setEditingId(null)
+      setFormData({ ...initialForm })
+    } catch {
+      setFormError(
+        'Could not save application. Check your details and try again.'
+      )
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  function openDeleteModal(app) {
+    setDeleteTarget(app)
+    setDeleteError('')
+  }
+
+  function closeDeleteModal() {
+    if (deleting) return
+
+    setDeleteTarget(null)
+    setDeleteError('')
+  }
+
+  async function handleDelete() {
+    if (!deleteTarget || isBusy) return
+
+    setDeleting(true)
+    setDeleteError('')
+    setActionError('')
+
+    try {
+      await api.delete(
+        `applications/${deleteTarget.id}/`
       )
 
-      setApplications(
-        applications.map((app) =>
-          app.id === editingId
+      setApplications((prev) =>
+        prev.filter(
+          (app) => app.id !== deleteTarget.id
+        )
+      )
+
+      setDeleteTarget(null)
+    } catch {
+      setDeleteError(
+        'Could not delete application. Please try again.'
+      )
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  async function handleStatusChange(id, newStatus) {
+    if (isBusy) return
+
+    setUpdatingId(id)
+    setActionError('')
+
+    try {
+      const response = await api.patch(
+        `applications/${id}/`,
+        { status: newStatus }
+      )
+
+      setApplications((prev) =>
+        prev.map((app) =>
+          app.id === id
             ? {
                 ...app,
-                company: response.data.company_name,
-                position: response.data.job_title,
-                location: response.data.location,
                 status: response.data.status,
               }
             : app
         )
       )
-
-      setEditingId(null)
-    } else {
-      const response = await api.post('applications/', applicationData)
-
-      const newApplication = {
-        id: response.data.id,
-        company: response.data.company_name,
-        position: response.data.job_title,
-        location: response.data.location,
-        status: response.data.status,
-      }
-
-      setApplications([...applications, newApplication])
-    }
-
-    setCompany('')
-    setPosition('')
-    setLocation('')
-    setStatus('APPLIED')
-
-  } catch (error) {
-    console.error('Error saving application:', error.response?.data || error)
-    alert('Could not save application. Check the console.')
-  }
-}
-
-function handleEdit(app) {
-  setEditingId(app.id)
-  setCompany(app.company)
-  setPosition(app.position)
-  setLocation(app.location)
-  setStatus(app.status)
-}
-
-  async function handleDelete(id) {
-  try {
-    await api.delete(`applications/${id}/`)
-
-    setApplications(
-      applications.filter((app) => app.id !== id)
-    )
-  } catch (error) {
-    console.error('Error deleting application:', error.response?.data || error)
-    alert('Could not delete application.')
-  }
-}
-
-  async function handleStatusChange(id, newStatus) {
-  try {
-    const response = await api.patch(
-      `applications/${id}/`,
-      { status: newStatus }
-    )
-
-    setApplications(
-      applications.map((app) =>
-        app.id === id
-          ? { ...app, status: response.data.status }
-          : app
+    } catch {
+      setActionError(
+        'Could not update application status. Please try again.'
       )
-    )
-  } catch (error) {
-    console.error(
-      'Error updating status:',
-      error.response?.data || error
-    )
-    alert('Could not update application status.')
+    } finally {
+      setUpdatingId(null)
+    }
   }
-}
 
-const filteredApplications = applications.filter((app) => {
-  const matchesSearch =
-    app.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    app.position.toLowerCase().includes(searchTerm.toLowerCase())
+  const normalizedSearch =
+    searchTerm.trim().toLowerCase()
 
-  const matchesStatus =
-    statusFilter === 'ALL' || app.status === statusFilter
+  const filteredApplications = applications.filter(
+    (app) => {
+      const matchesSearch =
+        app.company.toLowerCase().includes(normalizedSearch) ||
+        app.position.toLowerCase().includes(normalizedSearch)
 
-  return matchesSearch && matchesStatus
-})
+      const matchesStatus =
+        statusFilter === 'ALL' ||
+        app.status === statusFilter
 
+      return matchesSearch && matchesStatus
+    }
+  )
 
-return (
-  <div>
-    {loading ? (
-      
-      <div className="flex justify-center items-center py-20">
-        <p className="text-slate-500 text-lg">
-          Loading applications...
-        </p>
-      </div>
-       ) : error ? (
-  <div className="text-center py-10">
-    <p className="text-red-600 text-lg mb-4">
-      {error}
-    </p>
+  function clearFilters() {
+    setSearchTerm('')
+    setStatusFilter('ALL')
+  }
 
-    <button
-      onClick={() => setRetry(retry + 1)}
-      className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
-    >
-      Retry
-    </button>
-  </div>
-) : (
-      <>
-        <h2 className="text-3xl font-bold text-slate-800 mb-2">
-        Applications
-      </h2>
+  return (
+    <div className="carbon-theme carbon-fade-in">
 
-      <p className="text-slate-500 mb-8">
-        Manage and track your job applications.
-      </p>
-
-      {/* Add Application Form */}
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-4 md:p-6 rounded-xl shadow-sm mb-8"
-      >
-        <h3 className="text-xl font-bold mb-5">
-          Add New Application
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-
-          <input
-            type="text"
-            placeholder="Company Name"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            className="border p-3 rounded-lg"
-            required
-          />
-
-          <input
-            type="text"
-            placeholder="Job Position"
-            value={position}
-            onChange={(e) => setPosition(e.target.value)}
-            className="border p-3 rounded-lg"
-            required
-          />
-
-          <input
-            type="text"
-            placeholder="Location"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className="border p-3 rounded-lg"
-            required
-          />
-
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="border p-3 rounded-lg"
+      <PageHeader
+        title="Applications"
+        description="Manage and track your career opportunities."
+        icon={BriefcaseBusiness}
+        variant="application"
+        actions={
+          <Button
+            onClick={openAddModal}
+            disabled={loading || Boolean(error) || isBusy}
           >
-            <option value="APPLIED">Applied</option>
-            <option value="INTERVIEW">Interview</option>
-            <option value="SELECTED">Selected</option>
-            <option value="REJECTED">Rejected</option>
-          </select>
+            <Plus size={19} aria-hidden="true" />
+            Add Application
+          </Button>
+        }
+      />
 
+      {loading ? (
+        <LoadingSpinner
+          fullPage
+          variant="application"
+          message="Loading applications..."
+        />
+      ) : error ? (
+        <Card padding="lg">
+          <EmptyState
+            icon={CircleAlert}
+            title="Unable to load applications"
+            description={error}
+            actionLabel="Try again"
+            actionIcon={RefreshCw}
+            onAction={() =>
+              setRetry((prev) => prev + 1)
+            }
+          />
+        </Card>
+      ) : (
+        <div className="space-y-6">
+
+          {/* Status Summary */}
+
+          <section
+            aria-label="Application status summary"
+            className="grid grid-cols-2 xl:grid-cols-4 gap-4"
+          >
+            {statuses.map((item) => {
+              const Icon = item.icon
+
+              const count = applications.filter(
+                (app) => app.status === item.value
+              ).length
+
+              return (
+                <Card
+                  key={item.value}
+                  padding="md"
+                  hover
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setStatusFilter((prev) =>
+                        prev === item.value
+                          ? 'ALL'
+                          : item.value
+                      )
+                    }
+                    aria-pressed={
+                      statusFilter === item.value
+                    }
+                    className="w-full text-left rounded-control"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm text-foreground-muted">
+                        {item.label}
+                      </p>
+
+                      <div className={`size-9 rounded-lg flex items-center justify-center ${item.background} ${item.color}`}>
+                        <Icon
+                          size={19}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+
+                    <p className={`mt-3 text-3xl font-bold ${item.color}`}>
+                      {count}
+                    </p>
+
+                    <p className="mt-2 text-xs text-foreground-muted">
+                      {statusFilter === item.value
+                        ? 'Filter active'
+                        : 'View applications'}
+                    </p>
+                  </button>
+                </Card>
+              )
+            })}
+          </section>
+
+          {/* Action Error */}
+
+          {actionError && (
+            <div
+              role="alert"
+              className="flex items-center gap-3 rounded-control border border-danger/30 bg-danger-soft text-danger p-4 text-sm"
+            >
+              <CircleAlert
+                size={19}
+                className="shrink-0"
+                aria-hidden="true"
+              />
+              {actionError}
+            </div>
+          )}
+
+          {/* Application List */}
+
+          <Card padding="lg">
+
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <h2 className="text-lg font-semibold">
+                  Your Applications
+                </h2>
+
+                <p className="text-sm text-foreground-muted mt-1">
+                  Showing {filteredApplications.length} of{' '}
+                  {applications.length} applications
+                </p>
+              </div>
+
+              <Badge variant="info">
+                {applications.length} Total
+              </Badge>
+            </div>
+
+            {/* Search and Filters */}
+
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+
+              <Input
+                icon={Search}
+                placeholder="Search company or job title..."
+                aria-label="Search applications"
+                value={searchTerm}
+                onChange={(e) =>
+                  setSearchTerm(e.target.value)
+                }
+                containerClassName="flex-1 min-w-0"
+              />
+
+              <div className="sm:w-44 shrink-0">
+                <select
+                  aria-label="Filter by status"
+                  value={statusFilter}
+                  onChange={(e) =>
+                    setStatusFilter(e.target.value)
+                  }
+                  className={selectClassName}
+                >
+                  <option value="ALL">
+                    All Statuses
+                  </option>
+
+                  {statuses.map((item) => (
+                    <option
+                      key={item.value}
+                      value={item.value}
+                    >
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {(searchTerm || statusFilter !== 'ALL') && (
+                <Button
+                  variant="ghost"
+                  onClick={clearFilters}
+                >
+                  Clear filters
+                </Button>
+              )}
+            </div>
+
+            {/* Empty State */}
+
+            {filteredApplications.length === 0 ? (
+              <EmptyState
+                icon={
+                  applications.length === 0
+                    ? BriefcaseBusiness
+                    : Search
+                }
+                variant="application"
+                title={
+                  applications.length === 0
+                    ? 'No applications yet'
+                    : 'No matching applications'
+                }
+                description={
+                  applications.length === 0
+                    ? 'Add your first job application to start tracking your career journey.'
+                    : 'Try changing your search or clearing the filters.'
+                }
+                actionLabel={
+                  applications.length === 0
+                    ? 'Add Application'
+                    : 'Clear filters'
+                }
+                onAction={
+                  applications.length === 0
+                    ? openAddModal
+                    : clearFilters
+                }
+              />
+            ) : (
+              <div className="overflow-x-auto">
+
+                <table className="w-full min-w-[760px] text-left text-sm">
+
+                  <thead>
+                    <tr className="border-b border-carbon-border text-foreground-muted">
+                      {[
+                        'Company',
+                        'Position',
+                        'Location',
+                        'Status',
+                        'Actions',
+                      ].map((heading) => (
+                        <th
+                          key={heading}
+                          scope="col"
+                          className="py-3 pr-4 font-medium"
+                        >
+                          {heading}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {filteredApplications.map((app) => (
+                      <tr
+                        key={app.id}
+                        className="border-b border-carbon-border last:border-0 hover:bg-carbon-elevated/40 transition-colors"
+                      >
+                        <td className="py-4 pr-4">
+                          <div className="flex items-center gap-3">
+
+                            <div className="size-10 rounded-lg bg-carbon-elevated border border-carbon-border flex items-center justify-center font-semibold text-foreground shrink-0">
+                              {app.company
+                                ?.charAt(0)
+                                .toUpperCase() || '?'}
+                            </div>
+
+                            <span className="font-semibold">
+                              {app.company}
+                            </span>
+                          </div>
+                        </td>
+
+                        <td className="py-4 pr-4 text-foreground-muted">
+                          {app.position}
+                        </td>
+
+                        <td className="py-4 pr-4">
+                          <div className="flex items-center gap-2 text-foreground-muted">
+                            <MapPin
+                              size={15}
+                              className="shrink-0"
+                              aria-hidden="true"
+                            />
+                            {app.location}
+                          </div>
+                        </td>
+
+                        <td className="py-4 pr-4">
+                          <div className="space-y-2">
+                            <Badge
+                              status={app.status}
+                              dot
+                            />
+
+                            <select
+                              aria-label={`Change status for ${app.company}`}
+                              value={app.status}
+                              disabled={isBusy}
+                              onChange={(e) =>
+                                handleStatusChange(
+                                  app.id,
+                                  e.target.value
+                                )
+                              }
+                              className="w-full min-w-28 rounded-control border border-carbon-border bg-carbon-elevated text-foreground-muted text-xs p-2 disabled:opacity-50"
+                            >
+                              {statuses.map((item) => (
+                                <option
+                                  key={item.value}
+                                  value={item.value}
+                                >
+                                  {item.label}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        </td>
+
+                        <td className="py-4">
+                          <div className="flex items-center gap-2">
+
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() =>
+                                openEditModal(app)
+                              }
+                              aria-label={`Edit ${app.company} application`}
+                              title="Edit application"
+                              className="p-2.5 rounded-control bg-carbon-elevated text-foreground-muted hover:text-application hover:bg-application-soft transition-colors disabled:opacity-50"
+                            >
+                              <Pencil
+                                size={17}
+                                aria-hidden="true"
+                              />
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() =>
+                                openDeleteModal(app)
+                              }
+                              aria-label={`Delete ${app.company} application`}
+                              title="Delete application"
+                              className="p-2.5 rounded-control bg-carbon-elevated text-danger hover:bg-danger-soft transition-colors disabled:opacity-50"
+                            >
+                              <Trash2
+                                size={17}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Card>
         </div>
+      )}
 
-       <button
-  type="submit"
-  className="mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
->
-  {editingId !== null ? 'Update Application' : 'Add Application'}
-</button>
-      </form>
+      {/* Add / Edit Modal */}
 
-      {/* Applications List */}
-      <section className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
-        <div className="flex flex-col md:flex-row gap-4 mb-6">
+      <Modal
+        open={formOpen}
+        onClose={closeFormModal}
+        title={
+          editingId !== null
+            ? 'Edit Application'
+            : 'Add New Application'
+        }
+        description="Enter your job application details."
+        closeOnBackdrop={!saving}
+        closeOnEscape={!saving}
+        showCloseButton={!saving}
+        size="lg"
+      >
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-  {/* Search */}
-  <input
-    type="text"
-    placeholder="Search company or job title..."
-    value={searchTerm}
-    onChange={(e) => setSearchTerm(e.target.value)}
-    className="border p-3 rounded-lg flex-1"
-  />
+            <Input
+              label="Company name"
+              icon={Building2}
+              name="company"
+              placeholder="e.g. Google"
+              value={formData.company}
+              onChange={handleChange}
+              disabled={saving}
+              required
+            />
 
-  {/* Status Filter */}
-  <select
-    value={statusFilter}
-    onChange={(e) => setStatusFilter(e.target.value)}
-    className="border p-3 rounded-lg"
-  >
-    <option value="ALL">All Statuses</option>
-    <option value="APPLIED">Applied</option>
-    <option value="INTERVIEW">Interview</option>
-    <option value="SELECTED">Selected</option>
-    <option value="REJECTED">Rejected</option>
-  </select>
+            <Input
+              label="Job position"
+              icon={BriefcaseBusiness}
+              name="position"
+              placeholder="e.g. Backend Developer"
+              value={formData.position}
+              onChange={handleChange}
+              disabled={saving}
+              required
+            />
 
-</div>
-        <h3 className="text-xl font-bold mb-5">
-          Your Applications ({filteredApplications.length})
-        </h3>
+            <Input
+              label="Location"
+              icon={MapPin}
+              name="location"
+              placeholder="e.g. Bengaluru or Remote"
+              value={formData.location}
+              onChange={handleChange}
+              disabled={saving}
+              required
+            />
 
-       {filteredApplications.length === 0 ? (
-  <p className="text-slate-500">
-    {applications.length === 0
-      ? 'No applications yet. Add your first application above.'
-      : 'No applications match your search or filter.'}
-  </p>
-) : (
-          <div className="overflow-x-auto">
-           <table className="w-full min-w-[650px] text-left">
-              <thead>
-                <tr className="border-b text-slate-500">
-                  <th className="py-3">Company</th>
-                  <th className="py-3">Position</th>
-                  <th className="py-3">Location</th>
-                  <th className="py-3">Status</th>
-                  <th className="py-3">Action</th>
-                </tr>
-              </thead>
+            <div>
+              <label
+                htmlFor="application-status"
+                className="block text-sm font-medium mb-2"
+              >
+                Application status
+              </label>
 
-              <tbody>
-                {filteredApplications.map((app) => (
-                  <tr key={app.id} className="border-b">
-                    <td className="py-4 font-medium">{app.company}</td>
-                    <td className="py-4">{app.position}</td>
-                    <td className="py-4">{app.location}</td>
-                   <td className="py-4">
-  <select
-    value={app.status}
-    onChange={(e) => handleStatusChange(app.id, e.target.value)}
-    className="border rounded-lg p-2"
-  >
-    <option value="APPLIED">Applied</option>
-    <option value="INTERVIEW">Interview</option>
-    <option value="SELECTED">Selected</option>
-    <option value="REJECTED">Rejected</option>
-  </select>
-</td>
-                    <td className="py-4 whitespace-nowrap">
-                     <div className="flex flex-wrap gap-3">
-  <button
-    onClick={() => handleEdit(app)}
-    className="text-blue-600 hover:text-blue-800"
-  >
-    Edit
-  </button>
-
-  <button
-    onClick={() => handleDelete(app.id)}
-    className="text-red-600 hover:text-red-800"
-  >
-    Delete
-  </button>
-  </div>
-</td>
-                  </tr>
+              <select
+                id="application-status"
+                name="status"
+                value={formData.status}
+                onChange={handleChange}
+                disabled={saving}
+                className={selectClassName}
+              >
+                {statuses.map((item) => (
+                  <option
+                    key={item.value}
+                    value={item.value}
+                  >
+                    {item.label}
+                  </option>
                 ))}
-              </tbody>
-            </table>
+              </select>
+            </div>
           </div>
-        )}
-      </section>
-       </>
-    )}
+
+          {formError && (
+            <p
+              role="alert"
+              className="rounded-control bg-danger-soft text-danger p-3 text-sm"
+            >
+              {formError}
+            </p>
+          )}
+
+          <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-carbon-border">
+
+            <Button
+              variant="secondary"
+              onClick={closeFormModal}
+              disabled={saving}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              type="submit"
+              loading={saving}
+              loadingText="Saving..."
+            >
+              {editingId !== null
+                ? 'Update Application'
+                : 'Add Application'}
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Delete Confirmation Modal */}
+
+      <Modal
+        open={Boolean(deleteTarget)}
+        onClose={closeDeleteModal}
+        title="Delete Application"
+        size="sm"
+        closeOnBackdrop={!deleting}
+        closeOnEscape={!deleting}
+        showCloseButton={!deleting}
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              onClick={closeDeleteModal}
+              disabled={deleting}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant="danger"
+              onClick={handleDelete}
+              loading={deleting}
+              loadingText="Deleting..."
+            >
+              <Trash2
+                size={17}
+                aria-hidden="true"
+              />
+              Delete
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+
+          <div className="size-14 rounded-xl bg-danger-soft text-danger flex items-center justify-center">
+            <Trash2
+              size={27}
+              aria-hidden="true"
+            />
+          </div>
+
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Are you sure you want to delete your application
+            for{' '}
+            <strong className="text-foreground">
+              {deleteTarget?.position}
+            </strong>
+            {' '}at{' '}
+            <strong className="text-foreground">
+              {deleteTarget?.company}
+            </strong>
+            ? This action cannot be undone.
+          </p>
+
+          <p className="text-xs text-foreground-muted">
+            Interviews linked to this application may also
+            be removed.
+          </p>
+
+          {deleteError && (
+            <p
+              role="alert"
+              className="text-sm text-danger"
+            >
+              {deleteError}
+            </p>
+          )}
+        </div>
+      </Modal>
     </div>
   )
 }

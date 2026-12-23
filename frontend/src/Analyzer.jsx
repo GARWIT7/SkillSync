@@ -1,11 +1,22 @@
+﻿import { useState } from 'react'
+import {
+  Sparkles,
+  BriefcaseBusiness,
+  FileText,
+  CircleAlert,
+} from 'lucide-react'
 
-import { useState } from 'react'
 import api from './api/axios'
 import AnalyzerResult from './AnalyzerResult'
 import AnalysisHistory from './AnalysisHistory'
 
-function Analyzer() {
+import Card from './components/ui/Card'
+import Button from './components/ui/Button'
+import Input from './components/ui/Input'
+import PageHeader from './components/ui/PageHeader'
+import LoadingSpinner from './components/ui/LoadingSpinner'
 
+function Analyzer() {
   const [jobTitle, setJobTitle] = useState('')
   const [jobDescription, setJobDescription] = useState('')
   const [error, setError] = useState('')
@@ -38,14 +49,12 @@ function Analyzer() {
     try {
       const response = await api.post('analyzer/', {
         job_title: jobTitle.trim(),
-        job_description: jobDescription.trim()
+        job_description: jobDescription.trim(),
       })
 
       setAnalysis(response.data)
       setRefreshKey((previous) => previous + 1)
-
     } catch (err) {
-
       const status = err.response?.status
       const data = err.response?.data
 
@@ -63,136 +72,187 @@ function Analyzer() {
         )
       } else if (status === 400) {
         setError(
-          data?.detail || 'Please check your job description.'
+          typeof data?.detail === 'string'
+            ? data.detail
+            : 'Please check your job description.'
         )
       } else {
         setError(
           'Unable to complete the analysis. Please try again.'
         )
       }
-
     } finally {
       setLoading(false)
     }
   }
 
-function handleSelectAnalysis(item) {
-  setAnalysis(item)
-}
+  function handleSelectAnalysis(item) {
+    if (!loading) {
+      setAnalysis(item)
+    }
+  }
 
-function handleDeleteAnalysis(id) {
-  setAnalysis((previous) =>
-    previous?.id === id ? null : previous
-  )
-}
-
+  function handleDeleteAnalysis(id) {
+    setAnalysis((previous) =>
+      previous?.id === id ? null : previous
+    )
+  }
 
   return (
-    <div className="space-y-6">
+    <div className="carbon-theme carbon-fade-in">
 
-      <header>
-        <h2 className="text-3xl font-bold text-slate-800">
-          AI Skill Gap Analyzer
-        </h2>
-
-        <p className="text-slate-500 mt-2">
-          Compare your skills with job requirements and
-          discover personalized learning recommendations.
-        </p>
-      </header>
-
-      <section className="bg-white rounded-xl shadow-sm p-4 md:p-6">
-
-        <h3 className="text-xl font-semibold text-slate-800">
-          New Analysis
-        </h3>
-
-        <p className="text-sm text-slate-500 mt-2 mb-6">
-          Enter a job description to identify your skill gaps.
-        </p>
-
-        <form onSubmit={handleSubmit} className="space-y-5">
-
-          <div>
-            <label
-              htmlFor="jobTitle"
-              className="block font-medium text-slate-700 mb-2"
-            >
-              Job Title
-            </label>
-
-            <input
-              id="jobTitle"
-              type="text"
-              value={jobTitle}
-              onChange={(e) => setJobTitle(e.target.value)}
-              placeholder="e.g. Backend Developer"
-              maxLength={150}
-              required
-              disabled={loading}
-              className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="jobDescription"
-              className="block font-medium text-slate-700 mb-2"
-            >
-              Job Description
-            </label>
-
-            <textarea
-              id="jobDescription"
-              value={jobDescription}
-              onChange={(e) => setJobDescription(e.target.value)}
-              placeholder="Paste the complete job description here..."
-              rows={10}
-              maxLength={15000}
-              required
-              disabled={loading}
-              className="w-full border border-slate-300 rounded-lg px-4 py-3 resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-
-            <p className="text-xs text-slate-500 text-right mt-1">
-              {jobDescription.length} / 15000 characters
-            </p>
-          </div>
-
-          {error && (
-            <div
-              role="alert"
-              className="bg-red-50 border border-red-200 text-red-600 rounded-lg p-3"
-            >
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading
-              ? 'Analyzing your skills...'
-              : 'Analyze Skill Gap'}
-          </button>
-
-        </form>
-
-      </section>
-
-      {analysis && (
-  <AnalyzerResult analysis={analysis} />
-)}
-
-<AnalysisHistory
-        onSelect={handleSelectAnalysis}
-        onDelete={handleDeleteAnalysis}
-        refreshKey={refreshKey}
+      <PageHeader
+        title="AI Skill Gap Analyzer"
+        description="Compare your skills with job requirements and discover personalized learning opportunities."
+        icon={Sparkles}
+        variant="ai"
       />
 
+      <div className="space-y-6">
 
+        {/* Analysis Form */}
+
+        <Card
+          padding="lg"
+          className="relative overflow-hidden"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 size-64 rounded-full bg-ai/10 blur-3xl pointer-events-none"
+          />
+
+          <div className="relative">
+
+            <div className="flex items-center gap-3 mb-6">
+
+              <div className="size-12 rounded-xl bg-ai-soft text-ai flex items-center justify-center shrink-0">
+                <Sparkles size={24} aria-hidden="true" />
+              </div>
+
+              <div>
+                <h2 className="text-xl font-semibold">
+                  New Analysis
+                </h2>
+
+                <p className="text-sm text-foreground-muted mt-1">
+                  Discover your strengths and skill gaps.
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-5"
+            >
+              <Input
+                label="Job title"
+                icon={BriefcaseBusiness}
+                placeholder="e.g. Backend Developer"
+                value={jobTitle}
+                onChange={(e) =>
+                  setJobTitle(e.target.value)
+                }
+                maxLength={150}
+                required
+                disabled={loading}
+              />
+
+              <div>
+                <label
+                  htmlFor="jobDescription"
+                  className="flex items-center gap-2 text-sm font-medium mb-3"
+                >
+                  <FileText
+                    size={16}
+                    className="text-ai"
+                    aria-hidden="true"
+                  />
+                  Job description
+                </label>
+
+                <textarea
+                  id="jobDescription"
+                  value={jobDescription}
+                  onChange={(e) =>
+                    setJobDescription(e.target.value)
+                  }
+                  placeholder="Paste the complete job description here..."
+                  rows={8}
+                  maxLength={15000}
+                  required
+                  disabled={loading}
+                  className="w-full rounded-control border border-carbon-border bg-carbon-elevated text-foreground placeholder:text-foreground-subtle px-4 py-3 text-sm leading-relaxed resize-y focus:border-ai disabled:opacity-50"
+                />
+
+                <p className="mt-2 text-xs text-foreground-muted text-right">
+                  {jobDescription.length} / 15000 characters
+                </p>
+              </div>
+
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-3 rounded-control bg-danger-soft text-danger p-4 text-sm"
+                >
+                  <CircleAlert
+                    size={19}
+                    className="shrink-0"
+                    aria-hidden="true"
+                  />
+                  {error}
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                loading={loading}
+                loadingText="Analyzing your skills..."
+                variant="secondary"
+                className="w-full sm:w-auto"
+              >
+                <Sparkles
+                  size={18}
+                  className="text-ai"
+                  aria-hidden="true"
+                />
+                Analyze Skill Gap
+              </Button>
+
+              <p className="text-xs text-foreground-muted">
+                AI-generated recommendations are guidance,
+                not a guarantee of job eligibility.
+              </p>
+            </form>
+          </div>
+        </Card>
+
+        {/* Loading State */}
+
+        {loading && (
+          <Card padding="lg">
+            <LoadingSpinner
+              size="lg"
+              variant="ai"
+              message="Analyzing your skill profile..."
+              description="Comparing job requirements with your existing skills and generating learning recommendations."
+            />
+          </Card>
+        )}
+
+        {/* Analysis Results */}
+
+        {!loading && analysis && (
+          <AnalyzerResult analysis={analysis} />
+        )}
+
+        {/* Analysis History */}
+
+        <AnalysisHistory
+          onSelect={handleSelectAnalysis}
+          onDelete={handleDeleteAnalysis}
+          refreshKey={refreshKey}
+        />
+      </div>
     </div>
   )
 }

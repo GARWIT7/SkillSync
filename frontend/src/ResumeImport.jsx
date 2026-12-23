@@ -1,4 +1,4 @@
-
+import PageHeader from './components/ui/PageHeader'
 import { useState } from 'react'
 import {
   FileText,
@@ -12,6 +12,79 @@ import {
 import api from './api/axios'
 import ResumeUpload from './ResumeUpload'
 import ResumePreview from './ResumePreview'
+
+
+const IMPORT_STEPS = [
+  'Upload Resume',
+  'Review Information',
+  'Complete Import',
+]
+
+function ImportSteps({ currentStep }) {
+  return (
+    <nav
+      aria-label="Resume import progress"
+      className="rounded-panel border border-carbon-border bg-carbon-card p-4 md:p-6"
+    >
+      <ol className="flex items-start">
+        {IMPORT_STEPS.map((label, index) => {
+          const completed = index < currentStep
+          const active = index === currentStep
+
+          return (
+            <li
+              key={label}
+              aria-current={active ? 'step' : undefined}
+              className="flex flex-1 items-start last:flex-none"
+            >
+              <div className="flex flex-col items-center gap-2 text-center">
+
+                <div
+                  className={`size-10 rounded-full flex items-center justify-center font-semibold ${
+                    completed
+                      ? 'bg-success-soft text-success'
+                      : active
+                        ? 'bg-resume text-carbon'
+                        : 'bg-carbon-elevated text-foreground-muted'
+                  }`}
+                >
+                  {completed ? (
+                    <CheckCircle2 size={20} />
+                  ) : (
+                    index + 1
+                  )}
+                </div>
+
+                <span
+                  className={`text-xs sm:text-sm font-medium ${
+                    completed
+                      ? 'text-success'
+                      : active
+                        ? 'text-resume'
+                        : 'text-foreground-muted'
+                  }`}
+                >
+                  {label}
+                </span>
+              </div>
+
+              {index < IMPORT_STEPS.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className={`flex-1 h-0.5 mt-5 mx-2 sm:mx-4 ${
+                    completed
+                      ? 'bg-success'
+                      : 'bg-carbon-border'
+                  }`}
+                />
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
+  )
+}
 
 
 function ResumeImport() {
@@ -203,35 +276,23 @@ function ResumeImport() {
 
   return (
 
-    <div className="space-y-6">
+    <div className="space-y-6 carbon-fade-in">
 
       {/* Page Header */}
 
-      <header className="flex items-start gap-4">
 
-        <div className="bg-sage/50 rounded-xl p-3 shrink-0">
+         <PageHeader
+  title="Resume Import"
+  description="Turn your resume into a personalized skill profile with AI-powered extraction."
+  icon={FileText}
+  variant="resume"
+/>
 
-          <FileText
-            size={28}
-            className="text-primary"
-          />
-
-        </div>
-
-        <div>
-
-          <h2 className="text-3xl font-bold text-primary">
-            Resume Import
-          </h2>
-
-          <p className="text-muted mt-2">
-            Turn your resume into a personalized skill
-            profile with AI-powered extraction.
-          </p>
-
-        </div>
-
-      </header>
+<ImportSteps
+  currentStep={
+    importResult ? 2 : parsedData ? 1 : 0
+  }
+/>
 
 
       {/* Step 1: Upload Resume */}
@@ -266,7 +327,7 @@ function ResumeImport() {
 
       {importResult && (
 
-        <section className="bg-surface border border-border rounded-2xl shadow-sm p-4 md:p-6 space-y-6">
+        <section className="bg-carbon-card border border-carbon-border rounded-panel  p-4 md:p-6 space-y-6">
 
           {/* Success Header */}
 
@@ -275,22 +336,22 @@ function ResumeImport() {
             className="flex items-start gap-4"
           >
 
-            <div className="bg-green-100 rounded-full p-3 shrink-0">
+            <div className="bg-success-soft rounded-full p-3 shrink-0">
 
               <CheckCircle2
                 size={30}
-                className="text-green-600"
+                className="text-success"
               />
 
             </div>
 
             <div>
 
-              <h3 className="text-2xl font-bold text-primary">
+              <h3 className="text-2xl font-bold text-resume">
                 Resume Imported Successfully
               </h3>
 
-              <p className="text-sm text-muted mt-2">
+              <p className="text-sm text-foreground-muted mt-2">
                 Your import request has been completed.
                 Review the changes below.
               </p>
@@ -304,49 +365,49 @@ function ResumeImport() {
 
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
 
-            <div className="bg-green-50 border border-green-100 rounded-xl p-4">
+            <div className="bg-success-soft border border-success/20 rounded-panel p-4">
 
-              <p className="text-sm text-green-700">
+              <p className="text-sm text-success">
                 Skills Added
               </p>
 
-              <p className="text-3xl font-bold text-green-700 mt-2">
+              <p className="text-3xl font-bold text-success mt-2">
                 {addedCount}
               </p>
 
             </div>
 
-            <div className="bg-linen rounded-xl p-4">
+            <div className="bg-carbon-elevated rounded-panel p-4">
 
-              <p className="text-sm text-muted">
+              <p className="text-sm text-foreground-muted">
                 Skills Skipped
               </p>
 
-              <p className="text-3xl font-bold text-primary mt-2">
+              <p className="text-3xl font-bold text-resume mt-2">
                 {skippedCount}
               </p>
 
             </div>
 
-            <div className="bg-sage/30 rounded-xl p-4">
+            <div className="bg-resume-soft rounded-panel p-4">
 
-              <p className="text-sm text-muted">
+              <p className="text-sm text-foreground-muted">
                 Profile Fields Updated
               </p>
 
-              <p className="text-3xl font-bold text-primary mt-2">
+              <p className="text-3xl font-bold text-resume mt-2">
                 {updatedFields.length}
               </p>
 
             </div>
 
-            <div className="bg-linen rounded-xl p-4">
+            <div className="bg-carbon-elevated rounded-panel p-4">
 
-              <p className="text-sm text-muted">
+              <p className="text-sm text-foreground-muted">
                 Profile Fields Preserved
               </p>
 
-              <p className="text-3xl font-bold text-primary mt-2">
+              <p className="text-3xl font-bold text-resume mt-2">
                 {skippedFields.length}
               </p>
 
@@ -357,16 +418,16 @@ function ResumeImport() {
 
           {/* Profile Summary */}
 
-          <div className="border border-border rounded-xl p-5">
+          <div className="border border-carbon-border rounded-panel p-5">
 
             <div className="flex items-center gap-3 mb-4">
 
               <UserRound
                 size={22}
-                className="text-primary"
+                className="text-resume"
               />
 
-              <h4 className="font-semibold text-primary">
+              <h4 className="font-semibold text-resume">
                 Profile Information
               </h4>
 
@@ -380,7 +441,7 @@ function ResumeImport() {
 
                   <span
                     key={field}
-                    className="bg-green-100 text-green-700 rounded-lg px-3 py-2 text-sm capitalize"
+                    className="bg-success-soft text-success rounded-control px-3 py-2 text-sm capitalize"
                   >
                     {field.replaceAll('_', ' ')}
                   </span>
@@ -391,7 +452,7 @@ function ResumeImport() {
 
             ) : (
 
-              <p className="text-sm text-muted">
+              <p className="text-sm text-foreground-muted">
                 No profile fields needed updating.
               </p>
 
@@ -399,7 +460,7 @@ function ResumeImport() {
 
             {skippedFields.length > 0 && (
 
-              <p className="text-sm text-muted mt-4">
+              <p className="text-sm text-foreground-muted mt-4">
                 Existing values preserved: {' '}
                 {skippedFields
                   .map((field) =>
@@ -415,16 +476,16 @@ function ResumeImport() {
 
           {/* Added Skills */}
 
-          <div className="border border-border rounded-xl p-5">
+          <div className="border border-carbon-border rounded-panel p-5">
 
             <div className="flex items-center gap-3 mb-4">
 
               <Layers
                 size={22}
-                className="text-primary"
+                className="text-resume"
               />
 
-              <h4 className="font-semibold text-primary">
+              <h4 className="font-semibold text-resume">
                 Newly Added Skills
               </h4>
 
@@ -438,7 +499,7 @@ function ResumeImport() {
 
                   <span
                     key={skill}
-                    className="bg-sage/40 text-primary rounded-lg px-3 py-2 text-sm font-medium"
+                    className="bg-resume-soft text-resume rounded-control px-3 py-2 text-sm font-medium"
                   >
                     {skill}
                   </span>
@@ -449,7 +510,7 @@ function ResumeImport() {
 
             ) : (
 
-              <p className="text-sm text-muted">
+              <p className="text-sm text-foreground-muted">
                 No new skills were added.
               </p>
 
@@ -459,7 +520,7 @@ function ResumeImport() {
 
               <div className="mt-5">
 
-                <p className="text-sm font-medium text-muted mb-3">
+                <p className="text-sm font-medium text-foreground-muted mb-3">
                   Existing skills skipped
                 </p>
 
@@ -469,7 +530,7 @@ function ResumeImport() {
 
                     <span
                       key={skill}
-                      className="bg-linen text-muted rounded-lg px-3 py-2 text-sm"
+                      className="bg-carbon-elevated text-foreground-muted rounded-control px-3 py-2 text-sm"
                     >
                       {skill}
                     </span>
@@ -487,14 +548,14 @@ function ResumeImport() {
 
           {/* Data Protection Notice */}
 
-          <div className="bg-sage/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-resume-soft rounded-panel p-4 flex items-start gap-3">
 
             <ShieldCheck
               size={22}
-              className="text-primary shrink-0"
+              className="text-resume shrink-0"
             />
 
-            <p className="text-sm text-muted">
+            <p className="text-sm text-foreground-muted">
   Only empty profile fields and explicitly approved
   profile replacements were updated. Existing skill
   proficiency levels have been preserved.
@@ -510,7 +571,7 @@ function ResumeImport() {
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-5 py-3 rounded-xl font-medium"
+            className="flex items-center justify-center gap-2 bg-resume hover:bg-resume/85 text-carbon px-5 py-3 rounded-panel font-medium"
           >
 
             <ArrowLeft size={18} />

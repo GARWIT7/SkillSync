@@ -1,15 +1,33 @@
-
 import { useState } from 'react'
+
+import {
+  UserRound,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  CircleAlert,
+} from 'lucide-react'
+
 import api from './api/axios'
+import AuthLayout from './components/layout/AuthLayout'
+import Input from './components/ui/Input'
+import Button from './components/ui/Button'
 
 function Login({ onLogin, onShowRegister }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   async function handleLogin(e) {
     e.preventDefault()
+
+    if (loading) return
+
     setError('')
+    setLoading(true)
 
     try {
       const response = await api.post('users/login/', {
@@ -17,69 +35,122 @@ function Login({ onLogin, onShowRegister }) {
         password,
       })
 
-      localStorage.setItem('accessToken', response.data.access)
-      localStorage.setItem('refreshToken', response.data.refresh)
+      localStorage.setItem(
+        'accessToken',
+        response.data.access
+      )
+
+      localStorage.setItem(
+        'refreshToken',
+        response.data.refresh
+      )
 
       onLogin()
-    } catch (error) {
-  console.log('Login error:', error.response?.data)
-  console.log('Status:', error.response?.status)
-
-  setError('Login failed. Check the browser console.')
-}
+    } catch (err) {
+      if (err.response?.status === 401) {
+        setError('Invalid username or password.')
+      } else if (err.response?.status === 429) {
+        setError('Too many attempts. Please try again later.')
+      } else if (!err.response) {
+        setError('Unable to connect. Check your internet connection and try again.')
+      } else {
+        setError('Login failed. Please try again.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center">
+    <AuthLayout
+      title="Welcome back"
+      description="Sign in to continue your career journey."
+      footer={
+        <>
+          New to SkillSync?{' '}
+          <button
+            type="button"
+            onClick={onShowRegister}
+            disabled={loading}
+            className="font-semibold text-brand hover:text-brand-hover transition-colors disabled:opacity-50"
+          >
+            Create an account
+          </button>
+        </>
+      }
+    >
       <form
         onSubmit={handleLogin}
-        className="bg-white p-8 rounded-xl shadow-md w-full max-w-md"
+        className="space-y-5"
       >
-        <h1 className="text-3xl font-bold text-slate-800 mb-2">
-          Skill<span className="text-blue-600">Sync</span>
-        </h1>
-
-        <p className="text-slate-500 mb-6">
-          Login to your account
-        </p>
-
-        <input
-          type="text"
-          placeholder="Username"
+        <Input
+          label="Username"
+          icon={UserRound}
+          name="username"
+          placeholder="Enter your username"
+          autoComplete="username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          className="w-full border p-3 rounded-lg mb-4"
+          disabled={loading}
           required
         />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full border p-3 rounded-lg mb-4"
-          required
-        />
+        <div className="relative">
+          <Input
+            label="Password"
+            icon={LockKeyhole}
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+            className="pr-12"
+            required
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            className="absolute right-3 bottom-2.5 p-1 rounded-md text-foreground-muted hover:text-foreground"
+          >
+            {showPassword ? (
+              <EyeOff size={19} />
+            ) : (
+              <Eye size={19} />
+            )}
+          </button>
+        </div>
 
         {error && (
-          <p className="text-red-600 text-sm mb-4">{error}</p>
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded-control border border-danger/30 bg-danger-soft p-4 text-sm text-danger"
+          >
+            <CircleAlert
+              size={19}
+              className="shrink-0"
+              aria-hidden="true"
+            />
+
+            <p>{error}</p>
+          </div>
         )}
 
-        <button
+        <Button
           type="submit"
-          className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700"
+          size="lg"
+          loading={loading}
+          loadingText="Signing in..."
+          className="w-full mt-2"
         >
-          Login
-        </button>
-        <button
-  type="button"
-  onClick={onShowRegister}
-  className="w-full mt-3 text-blue-600 hover:underline"
->
-  Create an account
-</button>
+          Sign in
+          <ArrowRight size={19} />
+        </Button>
       </form>
-    </div>
+    </AuthLayout>
   )
 }
 

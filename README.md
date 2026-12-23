@@ -2,64 +2,82 @@
 
 ### AI-Powered Career and Skill Gap Analysis Platform
 
-SkillSync is a full-stack career management platform designed to help students and job seekers manage job applications, identify technical skill gaps, organize interviews, and build personalized learning strategies using artificial intelligence.
+SkillSync is a full-stack career management platform for students and job seekers. It combines application tracking, interview scheduling, technical skill management, AI-powered job description analysis, semantic skill matching and intelligent resume processing.
 
-The platform combines career management tools with AI-powered job description analysis, semantic skill matching, and intelligent resume processing.
+![SkillSync dashboard](docs/screenshots/dashboard.webp)
 
 ## Key Features
 
 ### Career Management
 
-- User registration and authentication using JWT.
-- Job application tracking with status management.
-- Search and filter job applications.
+- JWT registration and authentication with user-specific data isolation.
+- Job application tracking, status management, search and filtering.
 - Technical skill management with proficiency levels.
 - Interview scheduling and management.
-- Dashboard with application statistics and success rates.
-- Personalized user profile management.
-- Responsive user interface.
-- User-specific data isolation.
+- Dashboard statistics, application status visualization and success rates.
+- Personalized profile management.
 
 ### AI-Powered Skill Gap Analysis
 
-- Analyze job descriptions using the Gemini API.
-- Extract required and optional technical skills.
-- Compare job requirements with existing user skills.
-- Calculate deterministic skill match scores.
-- Identify missing technical skills.
-- Generate personalized learning recommendations.
-- Maintain previous analysis history.
-- Normalize technology names and common aliases.
+- Extract required and optional technical skills from job descriptions using Gemini.
+- Normalize technology names and aliases, compare existing skills and calculate deterministic exact-match scores.
+- Identify missing skills, generate personalized learning recommendations and maintain analysis history.
 
 ### Semantic Skill Matching
 
-- AI-powered text embeddings.
-- Cosine similarity-based skill comparisons.
-- Context-aware identification of related technologies.
-- Curated technical skill knowledge base.
-- Embedding caching to reduce redundant API calls.
+- Text embeddings and cosine similarity for context-aware identification of related technologies.
+- Curated technical skill knowledge base and embedding caching to reduce redundant API calls.
 - Semantic recommendations without artificially increasing exact-match scores.
 
 ### AI-Powered Resume Import
 
-- Upload PDF and DOCX resume files.
-- Extract resume text using pypdf and python-docx.
-- Extract profile information and technical skills using Gemini.
-- Validate AI responses using Pydantic schemas.
-- Review and edit extracted information before importing.
-- Select individual technical skills for import.
-- Assign skill proficiency levels manually.
-- Fill empty profile fields automatically after confirmation.
-- Replace existing profile information only with explicit approval.
-- Preserve existing skill proficiency levels.
-- Prevent duplicate skill records.
-- Import profile information and skills using atomic database transactions.
+- PDF and DOCX uploads with text extraction using pypdf and python-docx.
+- Gemini profile and technical skill extraction with Pydantic response validation.
+- Editable preview, individual skill selection and manual proficiency assignment.
+- Fill empty profile fields after confirmation; replace existing information only with explicit approval.
+- Preserve existing skill proficiency, prevent duplicates and import using atomic database transactions.
+
+### Carbon Spectrum UI
+
+- Custom dark design system with orange primary actions and feature-specific accent colors.
+- Reusable cards, buttons, badges, inputs, dialogs, loading indicators and empty states.
+- Responsive navigation, dashboard charts, inline feedback and reduced-motion support.
+
+## Application Screenshots
+
+### Authentication
+![Login](docs/screenshots/login.webp)
+
+### Dashboard
+![Dashboard details](docs/screenshots/dashboard-details.webp)
+
+### Application Tracking
+![Applications](docs/screenshots/applications.webp)
+
+### Skill Management
+![Skills overview](docs/screenshots/skills.webp)
+![Skill cards](docs/screenshots/skills-details.webp)
+
+### Interview Management
+![Interviews](docs/screenshots/interviews.webp)
+![Interview details](docs/screenshots/interview-details.webp)
+
+### AI Skill Gap Analyzer
+![AI Analyzer](docs/screenshots/ai-analyzer.webp)
+![Analysis history](docs/screenshots/analysis-history.webp)
+
+### Intelligent Resume Import
+![Resume import workflow](docs/screenshots/resume-import.webp)
+![Resume upload and consent](docs/screenshots/resume-upload.webp)
+
+### Profile Management
+![Profile](docs/screenshots/profile.webp)
 
 ## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Frontend | React, JavaScript, Tailwind CSS, Vite |
+| Frontend | React, JavaScript, Tailwind CSS, Vite, Lucide React |
 | HTTP Client | Axios |
 | Backend | Python, Django, Django REST Framework |
 | Database | PostgreSQL |
@@ -94,7 +112,7 @@ flowchart TD
     L --> E
 ```
 
-The application follows a modular full-stack architecture with separate frontend, API, business logic, database, and AI integration layers.
+The application follows a modular full-stack architecture with separate frontend, API, business logic, database and AI integration layers.
 
 ## Resume Import Workflow
 
@@ -113,63 +131,43 @@ flowchart TD
     K --> L[Updated Profile and Skills]
 ```
 
-Resume information is reviewed and explicitly confirmed by the user before being saved to the database.
+Resume information is reviewed and explicitly confirmed before being saved to the database.
 
 ## Security and Privacy
 
 ### Authentication and Authorization
 
-- JWT-based authentication with access and refresh tokens.
-- Protected API endpoints.
-- User-specific data isolation.
-- Ownership-based access control.
+- JWT access and refresh tokens, protected endpoints, user-specific data isolation and ownership-based access control.
 - Environment-based secret management.
 
 ### Resume Processing Security
 
-- PDF and DOCX file signature validation.
-- Maximum file size of 5 MB.
-- PDF page count and extracted text limits.
-- DOCX archive size and compression ratio checks.
+- PDF and DOCX file signature validation; maximum file size of 5 MB.
+- PDF page count and extracted text limits; DOCX archive size and compression ratio checks.
 - Best-effort redaction of unnecessary personally identifiable information.
 - Explicit consent before external AI processing.
-- Prompt injection mitigation through system instructions.
-- Structured AI response validation.
-- Separate parsing and importing endpoints.
-- Explicit confirmation before database changes.
+- Prompt injection mitigation through system instructions and structured AI response validation.
+- Separate parsing and importing endpoints with explicit confirmation before database changes.
 
 ### Database Integrity
 
-- Case-insensitive unique skill constraints.
-- Database-level proficiency validation.
-- Atomic profile and skill imports.
-- PostgreSQL row-level locking during resume imports.
-- Transaction rollback on failed imports.
-- Duplicate skill conflict handling.
-- Preservation of existing skill proficiency levels.
+- Case-insensitive unique skill constraints and database-level proficiency validation.
+- Atomic imports, PostgreSQL row-level locking and transaction rollback on failed imports.
+- Duplicate skill conflict handling and preservation of existing proficiency levels.
 
 ### API Protection and Observability
 
-- User-based API throttling.
-- Resume parsing limited to three requests per minute.
-- Resume importing limited to ten requests per minute.
-- Centralized resume API exception handling.
-- Generic responses for unexpected internal errors.
-- Application event logging.
-- Processing duration measurement.
-- Privacy-aware logging that excludes raw resume content and exception messages.
+- User-based API throttling: resume parsing three requests per minute, importing ten requests per minute.
+- Centralized resume API exception handling and generic responses for unexpected internal errors.
+- Application event logging, processing duration measurement and privacy-aware logging excluding raw resume content and exception messages.
 
-These controls reduce common security and privacy risks but do not guarantee complete protection against malicious documents, prompt injection, or personal information exposure.
+These controls reduce common risks but do not guarantee complete protection against malicious documents, prompt injection or personal information exposure.
 
 ## Project Structure
 
 ```text
 SkillSync/
-|
-|-- .github/
-|   `-- workflows/
-|       `-- ci.yml
-|
+|-- .github/workflows/ci.yml
 |-- backend/
 |   |-- config/
 |   |-- users/
@@ -189,18 +187,22 @@ SkillSync/
 |   |-- manage.py
 |   |-- requirements.txt
 |   `-- Dockerfile
-|
 |-- frontend/
 |   |-- src/
 |   |   |-- api/
+|   |   |-- components/
+|   |   |   |-- layout/
+|   |   |   `-- ui/
+|   |   |-- pages/Dashboard.jsx
 |   |   |-- App.jsx
 |   |   |-- Analyzer.jsx
 |   |   |-- ResumeImport.jsx
 |   |   |-- ResumePreview.jsx
-|   |   `-- ResumeUpload.jsx
+|   |   |-- ResumeUpload.jsx
+|   |   `-- index.css
 |   |-- package.json
 |   `-- Dockerfile
-|
+|-- docs/screenshots/
 `-- README.md
 ```
 
@@ -211,22 +213,13 @@ SkillSync/
 | POST | `/api/resume/parse/` | Validate and extract resume information |
 | POST | `/api/resume/import/` | Import reviewed and confirmed information |
 
-Both endpoints require authentication.
-
-The parsing endpoint accepts multipart form data containing a resume file and user consent.
-
-The importing endpoint accepts JSON containing reviewed profile information, selected skills, approved profile replacements, and confirmation.
+Both endpoints require authentication. Parsing accepts multipart form data containing a resume file and consent. Importing accepts JSON containing reviewed profile information, selected skills, approved profile replacements and confirmation.
 
 ## Local Installation and Setup
 
 ### Prerequisites
 
-- Python
-- Node.js and npm
-- PostgreSQL
-- Git
-- Gemini API key for AI-powered features
-- Docker and Docker Compose (optional)
+Python, Node.js and npm, PostgreSQL, Git, a Gemini API key for AI features, and optionally Docker and Docker Compose.
 
 ### 1. Clone the Repository
 
@@ -242,29 +235,23 @@ cd backend
 python -m venv venv
 ```
 
-Activate the virtual environment on Windows:
+Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-On Linux or macOS:
+Linux or macOS:
 
 ```bash
 source venv/bin/activate
 ```
 
-Install the dependencies:
-
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a local `.env` file inside the backend directory.
-
-Configure the Django secret key, PostgreSQL connection settings, allowed hosts, Gemini API key, and Gemini model using the environment variables supported by the Django settings.
-
-Never commit real credentials or API keys to version control.
+Create a local `.env` file inside `backend/`. Configure the Django secret key, PostgreSQL connection settings, allowed hosts, Gemini API key and Gemini model using the environment variables supported by Django settings. Never commit real credentials or API keys.
 
 ### 3. Apply Database Migrations
 
@@ -278,11 +265,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-The default backend address is:
-
-```text
-http://127.0.0.1:8000/
-```
+Default backend address: http://127.0.0.1:8000/
 
 ### 5. Configure the Frontend
 
@@ -293,23 +276,17 @@ cd frontend
 npm ci
 ```
 
-Create a frontend `.env` file:
+Create `frontend/.env`:
 
 ```env
 VITE_API_URL=http://127.0.0.1:8000/api/
 ```
 
-Start the development server:
-
 ```bash
 npm run dev
 ```
 
-The default frontend address is:
-
-```text
-http://localhost:5173/
-```
+Default frontend address: http://localhost:5173/
 
 ### 6. Docker Setup
 
@@ -317,21 +294,16 @@ After configuring the required environment variables, run from the project root:
 
 ```bash
 docker compose up --build -d
-```
-
-Inspect running containers:
-
-```bash
 docker compose ps
 ```
 
-View application logs:
+View logs:
 
 ```bash
 docker compose logs -f
 ```
 
-Stop the containers:
+Stop containers:
 
 ```bash
 docker compose down
@@ -339,50 +311,16 @@ docker compose down
 
 ## Continuous Integration
 
-SkillSync uses GitHub Actions to automate code quality and build verification.
+GitHub Actions automates code quality and build verification on configured pushes and pull requests targeting main.
 
-The existing CI pipeline includes:
-
-### Backend
-
-- Python dependency installation.
-- PostgreSQL test database configuration.
-- Django system checks.
-- Migration consistency checks.
-- Database migrations.
-- Existing automated backend tests.
-
-### Frontend
-
-- Node.js dependency installation.
-- ESLint checks.
-- Production build verification.
-
-The pipeline runs on configured pushes and pull requests targeting the main branch.
+- **Backend:** Python dependency installation, PostgreSQL test database configuration, Django system checks, migration consistency checks, migrations and existing automated tests.
+- **Frontend:** Node.js dependency installation, ESLint and production build verification.
 
 ## Testing and Quality Assurance
 
-The project includes existing automated backend tests and manual verification of the resume import workflow.
+The project includes existing automated backend tests and manual verification of the resume import workflow. Verification has focused on file validation, AI response validation, personal information redaction, authentication, authorization, duplicate prevention, profile replacement rules, database integrity, rollback, concurrent imports, exception handling and privacy-aware logging.
 
-Resume import verification has focused on:
-
-- File validation.
-- AI response validation.
-- Personal information redaction.
-- Authentication and authorization.
-- Duplicate skill prevention.
-- Profile replacement rules.
-- Database integrity.
-- Transaction rollback.
-- Concurrent skill imports.
-- Exception handling.
-- Privacy-aware logging.
-
-Dedicated automated regression coverage for the resume import feature is planned as a future improvement.
-
-## Screenshots
-
-Application screenshots and demonstration videos will be added in a future documentation update.
+Dedicated automated resume import regression coverage is planned. The screenshots demonstrate the redesigned desktop interface, not comprehensive functional or responsive test coverage.
 
 ## Current Project Status
 
@@ -392,6 +330,7 @@ Application screenshots and demonstration videos will be added in a future docum
 | AI skill gap analyzer | Implemented |
 | Semantic skill matching | Implemented |
 | AI resume import | Implemented |
+| Carbon Spectrum UI | Implemented |
 | JWT authentication | Implemented |
 | PostgreSQL integration | Implemented |
 | Docker containerization | Implemented |
@@ -403,8 +342,7 @@ Application screenshots and demonstration videos will be added in a future docum
 ## Future Improvements
 
 - Dedicated automated resume import regression tests.
-- Production cloud deployment.
-- Continuous deployment pipeline.
+- Production cloud deployment and continuous deployment pipeline.
 - Distributed caching and rate limiting using Redis.
 - Background AI processing using task queues.
 - Job application reminders and notifications.
@@ -415,25 +353,10 @@ Application screenshots and demonstration videos will be added in a future docum
 
 ## Engineering Concepts Demonstrated
 
-- REST API design.
-- Full-stack application architecture.
-- AI service integration.
-- Structured AI output validation.
-- Semantic similarity and embeddings.
-- Authentication and authorization.
-- Database normalization and constraints.
-- Transaction management.
-- Concurrency control.
-- Defensive programming.
-- Privacy-aware data processing.
-- Containerization.
-- Continuous integration.
-- Application observability.
+REST API design, modular full-stack architecture, reusable UI components, AI service integration, structured AI output validation, semantic similarity and embeddings, authentication and authorization, database normalization and constraints, transaction management, concurrency control, defensive programming, privacy-aware data processing, containerization, continuous integration and application observability.
 
 ## Author
 
-**Garwit**
+**Garwit** — [GARWIT7](https://github.com/GARWIT7)
 
-GitHub: [GARWIT7](https://github.com/GARWIT7)
-
-Developed as a full-stack software engineering portfolio project focused on career management, artificial intelligence, backend engineering, and modern DevOps practices.
+Developed as a full-stack software engineering portfolio project focused on career management, artificial intelligence, backend engineering and modern DevOps practices.

@@ -4,6 +4,8 @@
 
 SkillSync is a full-stack career management platform for students and job seekers. It combines application tracking, interview scheduling, technical skill management, AI-powered job description analysis, semantic skill matching and intelligent resume processing.
 
+**Live demo:** [Launch SkillSync](https://skill-sync-plum-ten.vercel.app/)
+
 ![SkillSync dashboard](docs/screenshots/dashboard.webp)
 
 ## Key Features
@@ -80,7 +82,9 @@ SkillSync is a full-stack career management platform for students and job seeker
 | Frontend | React, JavaScript, Tailwind CSS, Vite, Lucide React |
 | HTTP Client | Axios |
 | Backend | Python, Django, Django REST Framework |
-| Database | PostgreSQL |
+| Database | PostgreSQL (Neon) |
+| Frontend Hosting | Vercel |
+| Backend Hosting | EthioDeploy |
 | Authentication | JWT, Simple JWT |
 | Artificial Intelligence | Google Gemini API |
 | Semantic Matching | Text Embeddings, Cosine Similarity |
@@ -113,6 +117,26 @@ flowchart TD
 ```
 
 The application follows a modular full-stack architecture with separate frontend, API, business logic, database and AI integration layers.
+
+## Production Deployment
+
+```mermaid
+flowchart TD
+    A[Browser] --> B[Vercel - React Frontend]
+    B -->|HTTPS REST API / JWT| C[EthioDeploy - Django / Gunicorn / Docker]
+    C --> D[Neon PostgreSQL]
+    C --> E[Google Gemini API]
+```
+
+| Service | Deployment |
+|---|---|
+| Frontend | [Vercel live application](https://skill-sync-plum-ten.vercel.app/) |
+| Backend | EthioDeploy, containerized Django API |
+| Database | Neon PostgreSQL, with 204 curated technical skills seeded |
+| AI | Google Gemini generation and embeddings |
+| CI | GitHub Actions |
+
+Production secrets are configured through backend hosting environment variables, not embedded in the frontend. Database migrations and skill seeding were performed separately from the backend startup command.
 
 ## Resume Import Workflow
 
@@ -320,6 +344,8 @@ GitHub Actions automates code quality and build verification on configured pushe
 
 The project includes existing automated backend tests and manual verification of the resume import workflow. Verification has focused on file validation, AI response validation, personal information redaction, authentication, authorization, duplicate prevention, profile replacement rules, database integrity, rollback, concurrent imports, exception handling and privacy-aware logging.
 
+Manual production verification covered registration and login, application functionality, AI skill gap analysis, resume import, persistence after refresh and re-login, and basic isolation between two accounts. These checks are not a comprehensive security audit.
+
 Dedicated automated resume import regression coverage is planned. The screenshots demonstrate the redesigned desktop interface, not comprehensive functional or responsive test coverage.
 
 ## Current Project Status
@@ -336,13 +362,17 @@ Dedicated automated resume import regression coverage is planned. The screenshot
 | Docker containerization | Implemented |
 | GitHub Actions CI | Implemented |
 | Dedicated resume regression tests | Planned |
-| Production deployment | Pending |
+| Production deployment | Deployed; core functionality manually verified |
+| Least-privilege production database role | Pending |
+| DNS reliability and HTTPS configuration verification | Pending |
 | Continuous deployment | Planned |
 
 ## Future Improvements
 
 - Dedicated automated resume import regression tests.
-- Production cloud deployment and continuous deployment pipeline.
+- Dedicated continuous deployment pipeline.
+- Restrict the production application database role to required permissions.
+- Investigate intermittent backend DNS resolution and complete HTTPS configuration verification.
 - Distributed caching and rate limiting using Redis.
 - Background AI processing using task queues.
 - Job application reminders and notifications.
